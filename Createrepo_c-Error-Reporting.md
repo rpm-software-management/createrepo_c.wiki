@@ -7,3 +7,6 @@ Createrepo_c uses (will be using) [Glib2 error reporting style](https://develope
 ## Error Codes
 
 * (0) CR_OK
+
+## TODO
+* Update examples in a Doxygen documentation in header files
