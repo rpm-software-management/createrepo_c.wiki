@@ -1,6 +1,7 @@
 ## Definitely
 * Finish implementation of new error reporting (via GError**)
 * C implementation of modifyrepo
+* Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 
 ## Likely
 * Refactor createrepo_c and mergerepo_c (split the main() into smaller functions).
