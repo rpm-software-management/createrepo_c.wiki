@@ -3,14 +3,18 @@
 Createrepo_c is a C implementation of the [createrepo](http://createrepo.baseurl.org/) tool and simultaneously C library for manipulation with a repodata.
 Createrepo_c provides Python bindings so it could be easily used instead of [yum library](http://yum.baseurl.org/) for certain kinds of manipulation with repodata.
 
-### Pros:
+#### Pros:
 * **Speed** - Implementation in C has a massive positive impact to the speed.
 * **Compatibility** - Createrepo_c tries to be as much compatible as possible (100% compatibility is our goal). But there could be some little differences - Check [README.md](https://github.com/Tojaj/createrepo_c/blob/master/README.md) - _"Differences in behavior between createrepo_c and createrepo"_ part for details.
 
-### Cons: 
+#### Cons: 
 * **Doesn't support deltarpm packages yet** - C API for deltarpm is not available so there is no straight (proper) way to implement deltarpm support (Call an external program from a library is definitely NOT considered to be a straight way!).
 
-## Examples
+## Development with createrepo_c library
+
+* Error reporting
+
+### Examples
 Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tree/master/examples)
 * [Python examples](https://github.com/Tojaj/createrepo_c/tree/master/examples/python)
 * C examples - Not ready yet
