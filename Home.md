@@ -1,7 +1,7 @@
-# Createrepo_c
+## Createrepo_c
 
 Createrepo_c is a C implementation of the [createrepo](http://createrepo.baseurl.org/) tool and simultaneously C library for manipulation with a repodata.
-Createrepo_c provides Python bindings so it could be easily used instead of (yum library)[http://yum.baseurl.org/] for certain kinds of manipulation with repodata.
+Createrepo_c provides Python bindings so it could be easily used instead of [yum library](http://yum.baseurl.org/) for certain kinds of manipulation with repodata.
 
 ### Pros:
 * **Speed** - Implementation in C has a massive positive impact to the speed.
