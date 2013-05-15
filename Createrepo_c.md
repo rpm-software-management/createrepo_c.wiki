@@ -5,7 +5,7 @@ Createrepo_c provides Python bindings so it could be easily used instead of (yum
 
 ### Pros:
 * **Speed** - Implementation in C has a massive positive impact to the speed.
-* **Compatibility** - Createrepo_c tries to be as much compatible as possible (100% compatibility is our goal). But there could be some little differences - Check [README.md](https://github.com/Tojaj/createrepo_c/blob/master/README.md) - "_Differences in behavior between createrepo_c and createrepo_" part for details.
+* **Compatibility** - Createrepo_c tries to be as much compatible as possible (100% compatibility is our goal). But there could be some little differences - Check [README.md](https://github.com/Tojaj/createrepo_c/blob/master/README.md) - _"Differences in behavior between createrepo_c and createrepo"_ part for details.
 
 ### Cons: 
 * **Doesn't support deltarpm packages yet** - C API for deltarpm is not available so there is no straight (proper) way to implement deltarpm support (Call an external program from a library is definitely NOT considered to be a straight way!).
