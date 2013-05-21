@@ -1,4 +1,4 @@
-Createrepo_c uses (will be using) [Glib2 error reporting style](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
+Createrepo_c uses [Glib2 error reporting style](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
 
 ## Error Domains
 
@@ -19,3 +19,23 @@ Createrepo_c uses (will be using) [Glib2 error reporting style](https://develope
 * NULL could be safely passed instead of GError** for every createrepo_c lib function.
 * If an error is reported via GError then output param(s) shoud be empty (e.g. NULL value).
 * If GError is used, **it MUST** be initialized to NULL (GError *err = NULL).
+
+## Example of usage
+
+    cr_Package *pkg;
+    GError *err = NULL;   // It's necessary to set err to NULL!
+
+    cr_package_parser_init();
+    pkg = cr_package_from_rpm("foopkg.rpm",
+                              CR_SHA256,
+                              "packages/foopkg.rpm",
+                              NULL,
+                              5,
+                              NULL,
+                              &err);
+    cr_package_parser_cleanup();
+    if (err != NULL) {
+        printf("Error occured: %d (%s)", err->code, err->msg);
+        return 1;
+    }
+    return 0;
