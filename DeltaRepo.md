@@ -156,3 +156,48 @@ Tree structure:
         <size>7869</size>
       </deltarepo>
     </deltarepos>
+
+
+## Needed changes in current state
+
+### repomd.xml
+There is need to store current repoid.
+
+#### Possibilities:
+
+##### Add new element "repoid"
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
+      <revision>1355393568</revision>
+      <repoid>5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
+      <data type="primary">
+        ....
+
+##### Add new tag "repoid"
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
+      <revision>1355393568</revision>
+      <tags>
+        <content>binary-i386</content>
+        <distro cpeid="cpe:/o:fedoraproject:fedora:17">r</distro>
+        <repo>foorepotag</repo>
+        <repoid>5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
+      </tags>
+      <data type="primary">
+        ....
+
+
+##### Use current "repo" tag
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
+      <revision>1355393568</revision>
+      <tags>
+        <content>binary-i386</content>
+        <distro cpeid="cpe:/o:fedoraproject:fedora:17">r</distro>
+        <repo>repoid:5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repo>
+      </tags>
+      <data type="primary">
+        ....
