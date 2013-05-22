@@ -140,4 +140,4 @@ Tree structure:
           |-repomd.xml
 
 **Notes:**
-* deltarepos/ dir is outside of repodata/ intentionally. (Someone recursively download repodata by wget isn't probably interested in deltas)
+* deltarepos/ dir is outside of repodata/ intentionally. (Someone recursively downloading current repodata by wget isn't probably interested in deltas)
