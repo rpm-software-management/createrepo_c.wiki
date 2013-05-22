@@ -13,8 +13,8 @@ on the old repodata.
 ## Design ideas
 
 * Be a maximal compatible.
- * No a significant changes in repomd.xml or other repodata files.
-* Repodelta delta itself are a repository.
+ * Avoid significant changes in the repomd.xml or other repodata files.
+* Repodelta delta itself is a repository.
 
 ## DeltaRepo
 
