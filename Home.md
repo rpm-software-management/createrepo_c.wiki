@@ -12,6 +12,8 @@ Createrepo_c provides Python bindings too, so could be easily used instead of [y
 
 ## Development with createrepo_c library
 
+### Topics
+
 * [Error reporting](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting)
 
 ### Examples
