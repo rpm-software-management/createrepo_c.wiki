@@ -1,9 +1,10 @@
 ## Definitely
 * Finish implementation of new error reporting (via GError**)
-* C implementation of modifyrepo
+ * Currently only compression_wrapper and misc modules are missing.
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
 * Profile and optimize dumping
+* C implementation of modifyrepo
 
 ## Likely
 * Refactor createrepo_c and mergerepo_c (split the main() into smaller functions).
