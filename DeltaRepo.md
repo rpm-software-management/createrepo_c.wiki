@@ -145,6 +145,7 @@ Tree structure:
 ### deltarepo.xml
 
     <?xml version="1.0" encoding="UTF-8"?>
+    <currentrepo id="043fds4red" />
     <deltarepos>
       <deltarepo id="ei7as764ly-043fds4red">
         <oldrepo id="ei7as764ly" />
