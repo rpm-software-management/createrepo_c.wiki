@@ -1,4 +1,5 @@
-Createrepo_c uses [Glib2 error reporting style](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
+* Createrepo_c uses [Glib2 error reporting style](https://developer.gnome.org/glib/2.34/glib-Error-Reporting.html).
+* Definitely look at the [error.h](https://github.com/Tojaj/createrepo_c/blob/master/src/error.h)
 
 ## Error Domains
 
