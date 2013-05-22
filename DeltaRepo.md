@@ -159,7 +159,7 @@ Tree structure:
     </deltarepos>
 
 
-## Needed changes in current state
+## Needed changes in the current state of repodata
 
 ### repomd.xml
 We need to store current RepoId/DeltaRepoId.
