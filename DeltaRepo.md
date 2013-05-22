@@ -60,7 +60,7 @@ Classical repomd.xml, but with DeltaRepoId (Where to store RepoId/DeltaRepoId in
 
 ### DeltaRepoId
 
-DeltaRepoId is an identifier (checksum) of a DeltaRepo.
+DeltaRepoId is an identifier of a DeltaRepo.
 
 *repoid_of_old_repo-repoid_of_new_repo*
 
@@ -99,6 +99,7 @@ Example of extra repodata files:
 * deltainfo
 * pkgorigins
 * prestodelta.xml
+* ...
 
 For this files no delta is generated!
 
