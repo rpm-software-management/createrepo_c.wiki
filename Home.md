@@ -23,3 +23,6 @@ Createrepo_c provides Python bindings too, so could be easily used instead of [y
 Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tree/master/examples)
 * [Python examples](https://github.com/Tojaj/createrepo_c/tree/master/examples/python)
 * C examples - Not ready yet
+
+## Development of createrepo_c library
+* [TODO](https://github.com/Tojaj/createrepo_c/wiki/TODO) - My personal TODO
