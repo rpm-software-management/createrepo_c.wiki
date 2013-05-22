@@ -24,15 +24,15 @@ File structure of a single delta repo looks like:
       |-primary.xml.gz
       |-filelists.xml.gz
       |-other.xml.gz
-      |-removedpkgs.xml.gz
+      |-removed.xml.gz
       |-repomd.xml
 
 Where primary, filelists and other are in classical format but
 their content is composed only from changed or added packages.
 
-removedpkgs.xml will be described bellow.
+removed.xml will be described bellow.
 
-### removedpkgs.xml.gz
+### removed.xml.gz
 
 This file contains:
 
@@ -119,14 +119,30 @@ TODO: In future, maybe use diff tool and only include diff, insted of full file.
 
 Tree structure:
 
-    foorepository/
-      |-deltarepos
-          |-
-      |-primary.sqlite.bz2
-      |-primary.xml.gz
-      |-filelists.sqlite.bz2
-      |-filelists.xml.gz
-      |-other.sqlite.bz2
-      |-other.xml.gz
-      |-deltarepo.xml.bz2
-      |-repomd.xml
+    mirror/
+      +-deltarepos
+      |   +-ei7as764ly-043fds4red2
+      |   |   |-primary.xml
+      |   |   |-filelists.xml
+      |   |   |-other.xml
+      |   |   |-removed.xml
+      |   |   |-repomd.xml
+      |   |
+      |   +-0w78as1r9r-043fds4red2
+      |       |- ...
+      |
+      +-Packages
+      |   |- ...
+      |
+      +-repodata
+          |-primary.sqlite.bz2
+          |-primary.xml.gz
+          |-filelists.sqlite.bz2
+          |-filelists.xml.gz
+          |-other.sqlite.bz2
+          |-other.xml.gz
+          |-deltarepo.xml.bz2
+          |-repomd.xml
+
+**Notes:**
+* deltarepos/ dir is outside of repodata/ intentionally. (Someone recursively download repodata by wget isn't probably interested in deltas)
