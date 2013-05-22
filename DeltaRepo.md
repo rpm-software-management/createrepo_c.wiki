@@ -44,11 +44,11 @@ Example:
     <?xml version="1.0" encoding="UTF-8"?>
     <removed>
       <packages>
-        <location href="packages/b/bar.rpm" base="http://barserver.com/repo/os">
-        <location href="packages/f/foo.rpm">
+        <location href="packages/b/bar.rpm" base="http://barserver.com/repo/os" />
+        <location href="packages/f/foo.rpm" />
       </packages>
       <files>
-        <location_href>repodata/pkgorigins.gz</location_href>
+        <location href="repodata/pkgorigins.gz">
       </files>
     </removed>
 
@@ -116,14 +116,14 @@ Tree structure:
 
     mirror/
       +-deltarepos
-      |   +-ei7as764ly-043fds4red2
+      |   +-ei7as764ly-043fds4red
       |   |   |-primary.xml
       |   |   |-filelists.xml
       |   |   |-other.xml
       |   |   |-removed.xml
       |   |   |-repomd.xml
       |   |
-      |   +-0w78as1r9r-043fds4red2
+      |   +-0w78as1r9r-043fds4red
       |       |- ...
       |
       +-Packages
@@ -140,4 +140,22 @@ Tree structure:
           |-repomd.xml
 
 **Notes:**
-* deltarepos/ dir is outside of repodata/ intentionally. (Someone recursively downloading current repodata by wget isn't probably interested in deltas)
+* ``deltarepos/`` dir is outside of ``repodata/`` intentionally. (Main reason is to prevent downloading of unwanted deltas. Eg. when someone is using wget do recursively download current repodata.)
+
+### deltarepo.xml
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <deltarepos>
+      <deltarepo id="ei7as764ly-043fds4red">
+        <oldrepo id="ei7as764ly" />
+        <newrepo id="043fds4red" />
+        <location href="mirror/deltarepos/ei7as764ly-043fds4red" />
+        <size>15432</size>
+      </deltarepo>
+      <deltarepo id="0w78as1r9r-043fds4red">
+        <oldrepo id="0w78as1r9r" />
+        <newrepo id="043fds4red" />
+        <location href="mirror/deltarepos/0w78as1r9r-043fds4red" />
+        <size>7869</size>
+      </deltarepo>
+    </deltarepos>
