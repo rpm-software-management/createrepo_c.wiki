@@ -12,7 +12,7 @@ Createrepo_c provides Python bindings too, so could be easily used instead of [y
 
 ## Development with createrepo_c library
 
-* Error reporting
+* [Error reporting](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting)
 
 ### Examples
 Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tree/master/examples)
