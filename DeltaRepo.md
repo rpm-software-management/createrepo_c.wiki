@@ -145,18 +145,20 @@ Tree structure:
 ### deltarepo.xml
 
     <?xml version="1.0" encoding="UTF-8"?>
-    <currentrepo id="043fds4red" />
-    <deltarepos>
-      <deltarepo id="ei7as764ly-043fds4red">
-        <oldrepo id="ei7as764ly" />
-        <newrepo id="043fds4red" />
-        <location href="mirror/deltarepos/ei7as764ly-043fds4red" />
-        <size>15432</size>
-      </deltarepo>
-      <deltarepo id="0w78as1r9r-043fds4red">
-        <oldrepo id="0w78as1r9r" />
-        <newrepo id="043fds4red" />
-        <location href="mirror/deltarepos/0w78as1r9r-043fds4red" />
-        <size>7869</size>
-      </deltarepo>
-    </deltarepos>
+    <deltainfo>
+      <currentrepo id="043fds4red" />
+      <deltarepos>
+        <deltarepo id="ei7as764ly-043fds4red">
+          <oldrepo id="ei7as764ly" />
+          <newrepo id="043fds4red" />
+          <location href="mirror/deltarepos/ei7as764ly-043fds4red" />
+          <size>15432</size>
+        </deltarepo>
+        <deltarepo id="0w78as1r9r-043fds4red">
+          <oldrepo id="0w78as1r9r" />
+          <newrepo id="043fds4red" />
+          <location href="mirror/deltarepos/0w78as1r9r-043fds4red" />
+          <size>7869</size>
+        </deltarepo>
+      </deltarepos>
+    </deltainfo>
