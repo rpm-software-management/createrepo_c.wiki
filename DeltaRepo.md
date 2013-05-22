@@ -15,6 +15,7 @@ on the old repodata.
 * Be a maximal compatible.
  * Avoid significant changes in the repomd.xml or other repodata files.
 * Repodelta delta itself is a repository.
+* Plugins - Generic DeltaRepo can create and apply delta files for primary, filelists and other. Delta from other repodata files (groupfile, prestodelta, ..) could be done via plugins.
 
 ## DeltaRepo
 
