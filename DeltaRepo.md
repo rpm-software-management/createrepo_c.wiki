@@ -114,3 +114,19 @@ If extra file were added, it will be included in DeltaRepo.
 If extra file were changed, it will be listed in removed.xml and new version included in DeltaRepo.
 
 TODO: In future, maybe use diff tool and only include diff, insted of full file.
+
+## Integration to the current repodata
+
+Tree structure:
+
+    foorepository/
+      |-deltarepos
+          |-
+      |-primary.sqlite.bz2
+      |-primary.xml.gz
+      |-filelists.sqlite.bz2
+      |-filelists.xml.gz
+      |-other.sqlite.bz2
+      |-other.xml.gz
+      |-deltarepo.xml.bz2
+      |-repomd.xml
