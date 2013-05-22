@@ -161,7 +161,7 @@ Tree structure:
 ## Needed changes in current state
 
 ### repomd.xml
-There is need to store current repoid.
+We need to store current repoid.
 
 #### Possibilities:
 
