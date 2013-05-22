@@ -56,11 +56,19 @@ Example:
 
 ### repomd.xml
 
-Classical repomd.xml file where revision is **deltarepoid**.
+Classical repomd.xml, but with DeltaRepoId (Where to store RepoId/DeltaRepoId in repomd is examined bellow).
+
+### DeltaRepoId
+
+DeltaRepoId is an identifier (checksum) of a DeltaRepo.
+
+*repoid_of_old_repo-repoid_of_new_repo*
+
+Eg: ``5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d-b8d60e74c38b94f255c08c3fe5e10c166dcb52f2c4bfec6cae097a68fdd75e74``
 
 ### RepoId
 
-RepoId is an identifier of a repository.
+RepoId is an identifier of a every non-delta repository.
 
 It is a SHA256 hash calculated from all packages in repository.
 
@@ -74,14 +82,6 @@ Calculation algorithm:
     for pkgid in pkgids:
       repoid.update(pkgid)
     return repoid.hexdigest()
-
-### DeltaRepoId
-
-DeltaRepoId is an identifier (checksum) of a DeltaRepo.
-
-*repoid_of_old_repo-repoid_of_new_repo*
-
-Eg: ``5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d-b8d60e74c38b94f255c08c3fe5e10c166dcb52f2c4bfec6cae097a68fdd75e74``
 
 ## Extra repodata files
 
@@ -161,7 +161,7 @@ Tree structure:
 ## Needed changes in current state
 
 ### repomd.xml
-We need to store current repoid.
+We need to store current RepoId/DeltaRepoId.
 
 #### Possibilities:
 
