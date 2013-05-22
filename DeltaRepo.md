@@ -43,18 +43,13 @@ Example:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <removed>
-      <package>
-        <pkgId>a01b374611254a09da92d1a5f3e05bdd</pkgId>
-        <location_href>packages/b/bar.rpm</location_href>
-        <location_base>http://barserver.com/repo/os</location_href>
-      </package>
-      <package>
-        <pkgId>a6a15dd145cea20c0195f9c609d2742e</pkgId>
-        <location_href>packages/f/foo.rpm</location_href>
-      </package>
-      <file>
+      <packages>
+        <location href="packages/b/bar.rpm" base="http://barserver.com/repo/os">
+        <location href="packages/f/foo.rpm">
+      </packages>
+      <files>
         <location_href>repodata/pkgorigins.gz</location_href>
-      </file>
+      </files>
     </removed>
 
 **TODO:** Relax NG schema
