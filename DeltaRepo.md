@@ -172,7 +172,7 @@ We need to store current RepoId/DeltaRepoId.
     <?xml version="1.0" encoding="UTF-8"?>
     <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
       <revision>1355393568</revision>
-      <repoid>5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
+      <repoid type="sha256">5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
       <data type="primary">
         ....
 
@@ -185,7 +185,7 @@ We need to store current RepoId/DeltaRepoId.
         <content>binary-i386</content>
         <distro cpeid="cpe:/o:fedoraproject:fedora:17">r</distro>
         <repo>foorepotag</repo>
-        <repoid>5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
+        <repoid type="sha256">5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
       </tags>
       <data type="primary">
         ....
@@ -199,7 +199,7 @@ We need to store current RepoId/DeltaRepoId.
       <tags>
         <content>binary-i386</content>
         <distro cpeid="cpe:/o:fedoraproject:fedora:17">r</distro>
-        <repo>repoid:5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repo>
+        <repo>repoid-sha256:5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repo>
       </tags>
       <data type="primary">
         ....
