@@ -2,7 +2,6 @@
 * Finish implementation of new error reporting (via GError**)
  * Currently only misc modules is missing.
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
-* Support for more checksum functions (switch checksum calculation from GLIB2 to OpenSSL)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
 * Profile and optimize dumping
  * Mergerepo_c dumping (compressing) each file separately (primary, filelists, other)
