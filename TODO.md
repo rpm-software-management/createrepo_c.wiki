@@ -1,8 +1,6 @@
 ## Definitely
-* Finish implementation of new error reporting (via GError**)
- * Currently only misc modules is missing.
 * New parser for REPOMD (take the one from librepo)
-* Refactor repomd module
+* Refactoring of repomd module
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
 * Profile and optimize dumping
