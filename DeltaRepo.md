@@ -149,11 +149,11 @@ Tree structure:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <deltarepos>
-      <deltarepo from-type="sha256" from="ei7as764ly" to-type="sha256" to="043fds4red">
+      <deltarepo id-type="sha256" from="ei7as764ly" to="043fds4red">
         <location href="deltarepos/ei7as764ly-043fds4red" />
         <size>15432</size>
       </deltarepo>
-      <deltarepo from-type="sha256" from="0w78as1r9r" to-type="sha256" to="043fds4red">
+      <deltarepo id-type="sha256" from="0w78as1r9r" to="043fds4red">
         <location href="deltarepos/0w78as1r9r-043fds4red" />
         <size>7869</size>
       </deltarepo>
@@ -204,9 +204,9 @@ We need to store current RepoId/DeltaRepoId.
       <data type="primary">
         ....
 
-## Examples of usage
+## Use cases
 
-``./deltarepo [options] repo1 repo2``
+``./deltarepo repo1 repo2``
 
 * Create dir which has a DeltaRepoId as name and contain repository delta information.
 
