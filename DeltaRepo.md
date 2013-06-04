@@ -203,3 +203,11 @@ We need to store current RepoId/DeltaRepoId.
       </tags>
       <data type="primary">
         ....
+
+## Examples of usage
+
+./deltarepo [options] repo1 repo2
+
+* Create dir which has a DeltaRepoId as name and contain repository delta information.
+
+### Options:
