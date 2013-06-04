@@ -50,6 +50,7 @@ Example:
       </packages>
       <files>
         <location href="repodata/pkgorigins.gz">
+        <location href="repodata/foobar.gz" base="http://barserver.com/repo/os">
       </files>
     </removed>
 
