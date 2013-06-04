@@ -149,12 +149,12 @@ Tree structure:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <deltarepos>
-      <deltarepo from="ei7as764ly" to="043fds4red">
-        <location href="mirror/deltarepos/ei7as764ly-043fds4red" />
+      <deltarepo from-type="sha256" from="ei7as764ly" to-type="sha256" to="043fds4red">
+        <location href="deltarepos/ei7as764ly-043fds4red" />
         <size>15432</size>
       </deltarepo>
-      <deltarepo from="0w78as1r9r" to="043fds4red">
-        <location href="mirror/deltarepos/0w78as1r9r-043fds4red" />
+      <deltarepo from-type="sha256" from="0w78as1r9r" to-type="sha256" to="043fds4red">
+        <location href="deltarepos/0w78as1r9r-043fds4red" />
         <size>7869</size>
       </deltarepo>
     </deltarepos>
