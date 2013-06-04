@@ -215,3 +215,8 @@ We need to store current RepoId/DeltaRepoId.
 * Applies delta to the repository
 
 ### Options:
+* ``-h, --help`` - Show help.
+* ``-l, --list-datatypes`` - List datatypes for which delta is supported.
+* ``-s, --skip=DATATYPE`` - Don't do delta of the datatype. Could be specified multiple times. (E.g., ``--skip=comps``)
+* ``-d --do-only=DATATYPE`` - Do delta only of the listed datatypes. Could be specified multiple times. (E.g., ``--do-only=primary``)
+* ``-t, --id-type=HASHTYPE`` - Specify hash function for the ids (RepoId, DeltaRepoId). Default hash function is ``sha256`` (E.g., ``--id-type=sha512``)
