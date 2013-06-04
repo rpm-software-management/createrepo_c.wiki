@@ -220,6 +220,7 @@ We need to store current RepoId/DeltaRepoId.
 * ``-q, --quiet`` - Quiet mode
 * ``-v, --verbose`` - Verbose mode
 * ``-l, --list-datatypes`` - List datatypes for which delta is supported.
+* ``-o, --outputdir`` - Output dir
 * **Options for delta generation (default):**
  * ``-s, --skip=DATATYPE`` - Don't do delta of the datatype. Could be specified multiple times. (E.g.,  ``--skip=comps``)
  * ``-d --do-only=DATATYPE`` - Do delta only of the listed datatypes. Could be specified multiple times. (E.g., ``--do-only=primary``)
