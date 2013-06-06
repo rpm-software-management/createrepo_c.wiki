@@ -1,9 +1,8 @@
 ## Definitely
-* Refactoring of repomd module
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
-* Profile and optimize dumping
- * Mergerepo_c dumping (compressing) each file separately (primary, filelists, other)
+* Optimize dumping
+ * Createrepo_c + Mergerepo_c dumping (compressing) each file (primary, filelists, other) separately in threads.
 * C implementation of modifyrepo
 
 ## Likely
