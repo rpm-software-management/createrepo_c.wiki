@@ -1,4 +1,5 @@
 ## Definitely
+* Python: Support for ContentStat to XmlFile
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
 * Optimize dumping (Createrepo_c + Mergerepo_c)
