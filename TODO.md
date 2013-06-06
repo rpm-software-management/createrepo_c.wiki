@@ -1,8 +1,9 @@
 ## Definitely
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
-* Optimize dumping
- * Createrepo_c + Mergerepo_c dumping (compressing) each file (primary, filelists, other) separately in threads.
+* Optimize dumping (Createrepo_c + Mergerepo_c)
+ * Compress files (primary_db, filelists_db, other_db) in threads.
+ * Run cr_repomd_record_fill in threads.
 * C implementation of modifyrepo
 
 ## Likely
