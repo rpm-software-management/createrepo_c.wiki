@@ -80,9 +80,8 @@ Calculation algorithm:
     for pkg in repo:
       # Assume that pkg.pkgId and pkg.location_href are never empty (has a None value)
       pkgids.append("%s%s%s", pkg.pkgId, pkg.location_href, pkg.location_base or '')
-    pkgids.sort()
-    repoid = sha256()
-    for pkgid in pkgids:
+    repoid = hashlib.new("sha256")
+    for pkgid in pkgids.sort():
       repoid.update(pkgid)
     return repoid.hexdigest()
 
