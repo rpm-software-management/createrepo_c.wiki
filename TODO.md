@@ -2,6 +2,8 @@
 * Python: Bindings for compression_wrapper module
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
+ * Checksums in repomd depend on checksum in new repo
+ * Somewhere store info if should generate sqlite (maybe?)
 * Optimize dumping (Createrepo_c + Mergerepo_c)
  * Compress files (primary_db, filelists_db, other_db) in threads.
  * Run cr_repomd_record_fill in threads.
