@@ -1,5 +1,4 @@
 ## Definitely
-* Python: Bindings for compression_wrapper module
 * Python: Intelligent error handling (for some cr_Error codes (CRE_NOFILE, ...) return build-in Python exceptions)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
  * Somewhere store info if should generate sqlite (maybe?)
