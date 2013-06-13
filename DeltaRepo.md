@@ -166,42 +166,12 @@ Tree structure:
 ### repomd.xml
 We need to store current RepoId/DeltaRepoId.
 
-#### Possibilities:
-
-##### Add new element "repoid"
+#### Add new element "repoid"
 
     <?xml version="1.0" encoding="UTF-8"?>
     <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
       <revision>1355393568</revision>
       <repoid type="sha256">5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
-      <data type="primary">
-        ....
-
-##### Add new tag "repoid"
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
-      <revision>1355393568</revision>
-      <tags>
-        <content>binary-i386</content>
-        <distro cpeid="cpe:/o:fedoraproject:fedora:17">r</distro>
-        <repo>foorepotag</repo>
-        <repoid type="sha256">5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
-      </tags>
-      <data type="primary">
-        ....
-
-
-##### Use current "repo" tag
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
-      <revision>1355393568</revision>
-      <tags>
-        <content>binary-i386</content>
-        <distro cpeid="cpe:/o:fedoraproject:fedora:17">r</distro>
-        <repo>repoid-sha256:5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repo>
-      </tags>
       <data type="primary">
         ....
 
@@ -225,6 +195,7 @@ We need to store current RepoId/DeltaRepoId.
 * **Options for delta generation (default):**
  * ``-s, --skip=DATATYPE`` - Don't do delta of the datatype. Could be specified multiple times. (E.g.,  ``--skip=comps``)
  * ``-d --do-only=DATATYPE`` - Do delta only of the listed datatypes. Could be specified multiple times. (E.g., ``--do-only=primary``)
- * ``-t, --id-type=HASHTYPE`` - Specify hash function for the ids (RepoId, DeltaRepoId). Default hash function is ``sha256`` (E.g., ``--id-type=sha512``)
+ * ``-t, --id-type=HASHTYPE`` - Hash function for the ids (RepoId and DeltaRepoId). Default is sha256.
 * **Options for delta applying:**
- * ``-a, --apply`` - Enable delta applying mode
+ * ``-a, --apply`` - Enable delta application mode.
+ * ``-d, --database`` - Gen database.
