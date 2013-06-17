@@ -1,4 +1,5 @@
 ## Definitely
+* Refactoring: Rename constants of compression_wrapper module (e.g., CR_CW_COMPRESSION_SENTINEL -> CR_COMPRESSION_SENTINEL, etc.)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
  * Somewhere store info if should generate sqlite (maybe?)
 * Optimize dumping (Createrepo_c + Mergerepo_c)
