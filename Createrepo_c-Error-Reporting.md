@@ -37,6 +37,7 @@
     cr_package_parser_cleanup();
     if (err != NULL) {
         printf("Error occured: %d (%s)", err->code, err->msg);
+        g_error_free(err);
         return 1;
     }
     return 0;
