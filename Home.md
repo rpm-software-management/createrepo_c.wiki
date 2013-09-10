@@ -27,7 +27,7 @@ Createrepo_c is not only C implementation of the classical Createrepo. It is als
 ### Examples
 Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tree/master/examples)
 * [Python examples](https://github.com/Tojaj/createrepo_c/tree/master/examples/python)
-* C examples - Not ready yet
+* C examples - Look at the [createrepo_c](https://github.com/Tojaj/createrepo_c/blob/master/src/createrepo_c.c) or [mergerepo_c](https://github.com/Tojaj/createrepo_c/blob/master/src/mergerepo_c.c) sources :)
 
 ## Links
 
