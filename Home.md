@@ -29,5 +29,12 @@ Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tre
 * [Python examples](https://github.com/Tojaj/createrepo_c/tree/master/examples/python)
 * C examples - Not ready yet
 
-## Development of createrepo_c library
+## Links
+
+* [Createrepo_c Sources](https://github.com/Tojaj/createrepo_c)
+* [Createrepo_c Wiki](https://github.com/Tojaj/createrepo_c/wiki)
+* [Createrepo_c Bugs](https://bugzilla.redhat.com/buglist.cgi?bug_status=NEW&bug_status=ASSIGNED&bug_status=MODIFIED&bug_status=VERIFIED&component=createrepo_c&query_format=advanced)
+* Classical [Createrepo](http://createrepo.baseurl.org/)
+
+## Development of the Createrepo_c library
 * [TODO](https://github.com/Tojaj/createrepo_c/wiki/TODO) - My personal TODO
