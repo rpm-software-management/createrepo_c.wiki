@@ -12,10 +12,15 @@ Createrepo_c provides Python bindings too, so could be easily used instead of [y
 
 ## Development with createrepo_c library
 
-* Functions, types and macros in header files are commented in [Doxygen](http://www.stack.nl/~dimitri/doxygen/) style.
-* To generate documentation during building use ``make doc``.
+Createrepo_c is not only C implementation of the classical Createrepo. It is a library providing C and Python API as well!
 
-### Topics
+* Check out some [example scripts](https://github.com/Tojaj/createrepo_c/tree/master/examples/python) which use the Createrepo_c python bindings.
+* Interested in the latest reference documentation? Use build the sources and use ``make doc`` to generate both C and Python documentation.
+ * C header files are documented by the [Doxygen](http://www.stack.nl/~dimitri/doxygen/)
+ * Python bindings uses a [Sphinx](http://sphinx-doc.org/)
+ * Thanks to this commenting approach, you have a documentation always at hand (in C header files/via python help() function)
+
+### Some specific topics
 
 * [Createrepo_c Error Reporting](https://github.com/Tojaj/createrepo_c/wiki/Createrepo_c-Error-Reporting)
 
