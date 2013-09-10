@@ -16,7 +16,7 @@ Createrepo_c is not only C implementation of the classical Createrepo. It is als
 
 * Check out some [example scripts](https://github.com/Tojaj/createrepo_c/tree/master/examples/python) which use the Createrepo_c python bindings.
 * Interested in the latest reference documentation? Build the sources and use ``make doc`` to generate both, C and Python, documentation to the ``doc/`` subdir.
- * C header files are documented by the [Doxygen](http://www.stack.nl/~dimitri/doxygen/)
+ * C header files are documented by the [Doxygen](http://www.stack.nl/~dimitri/doxygen/) style
  * Python bindings uses a [Sphinx](http://sphinx-doc.org/)
  * Thanks to this commenting approach, you have a documentation always at hand (in C header files/via python help() function)
 
