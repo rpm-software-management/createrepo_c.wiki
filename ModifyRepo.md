@@ -1,12 +1,11 @@
 ## Usage examples
 
-    modifyrepo bar rpms_sss/repodata/
+``modifyrepo bar rpms_sss/repodata/``
 
 * Add new record with type ``bar``
 * Add gz compressed file ``bar.gz`` into the repodata/ dir
 
-
-    modifyrepo --mdtype=foo bar rpms_sss/repodata/
+``modifyrepo --mdtype=foo bar rpms_sss/repodata/``
 
 * Add new record with type ``foo``
 * Add gz compressed file ``bar.gz`` into the repodata/ dir
