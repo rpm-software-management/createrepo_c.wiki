@@ -10,7 +10,7 @@
 * Add new record with type ``foo``
 * Add gz compressed file ``bar.gz`` into the repodata/ dir
 
-## Pitfalls of classical modifyrepo
+## Pitfalls of the classical Modifyrepo
 
 * ``<open-size>`` element of the newly added record is missing (not generated at all).
 * When adding already compressed file, the file is added uncompressed but its original compression suffix persists! (This is very confusing and in fact pretty illogical).
@@ -20,7 +20,7 @@
 * When ``--no-compress`` is used, both ``<checksum>`` and ``<open-checksum>`` elements are present.
  * The ``<open-checksum>`` shouldn't be there - See any metadata with groupfile (e.g. [Fedora metadata](http://mirrors.syringanetworks.net/fedora/releases/19/Everything/x86_64/os/repodata/repomd.xml)). When metadata contains a compressed groupfile (type "group_gz") in most cases it contains also uncompressed groupfile (type "group") and record about this uncompressed file doesn't contain the ``<open-checksum>`` nor ``<open-size>``
 
-## Proposed features of the modifyrepo_c
+## Proposed features of the Modifyrepo_c
 
 * Autodetect compressed file and doesn't try to compress it again or even decompress it.
 * Auto-detection if the simple or unique md filenames should be used.
