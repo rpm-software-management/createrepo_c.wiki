@@ -26,7 +26,7 @@
 * Auto-detection if the simple or unique md filenames should be used.
 * Support for batch file
 
-## Proposed syntax of batch file
+## Proposed syntax of the batch file
 
 Use GLib2 [key file](https://developer.gnome.org/glib/2.30/glib-Key-value-file-parser.html) format.
 
@@ -46,6 +46,7 @@ Benefits of the format:
     compress-type=gz
     unique-md-filenames=true
     checksum=sha256
+    new-name=group.xml
     
     # Metadata that use default settings
     [some/path/bar.xml]    
@@ -63,6 +64,7 @@ Benefits of the format:
 | compress-type | Compression format to use | ``gz``, ``bz2``, ``xz`` | ``gz`` |
 | checksum      | Checksum type to use | ``md5``, ``sha``, ``sha1``, ``sha224``, ``sha256``, ``sha384``, ``sha512`` | ``sha256`` |
 | unique-md-filenames | Include the file's checksum in the filename | ``true`` or ``false`` | ``true`` |
+| new-name      | New name for the file. If ``compress`` is ``true``, then compression suffix will be appended. If ``unique-md-filenames`` is ``true``, then checksum will be prepended. | Any string | Original source filename | 
 
 #### Notes
 
