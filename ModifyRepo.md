@@ -12,7 +12,7 @@
 
 ## Pitfalls of classical modifyrepo
 
-* <open-size> element of the new record is missing (not generated at all)
+* ``<open-size>`` element of the newly added record is missing (not generated at all).
 * When adding already compressed file, the file is added uncompressed but its original compression suffix persists! (This is very confusing and in fact - pretty illogical)
  * Usage of ``--no-compress`` doesn't fix this misbehavior
 * ``--remove`` behavior depends on current working directory. When ``--remove`` is used, modifyrepo try to remove specified file by path that is stored in repomd.xml (e.g. ``repodata/primary.xml``). So when modifyrepo is running from different working directory (e.g. one level up or directly in repodata/ dir) then although the record from repomd.xml is removed, the file physically still exists.
