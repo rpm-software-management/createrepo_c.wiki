@@ -24,3 +24,36 @@
 
 * Autodetect compressed file and doesn't try to compress it again or even decompress it.
 * Auto-detection if the simple or unique md filenames should be used.
+* Support for batch file
+
+## Proposed syntax of batch file
+
+Use GLib2 [key file](https://developer.gnome.org/glib/2.30/glib-Key-value-file-parser.html) format.
+
+Benefits of the format:
+* Flexible and easy to extend
+* Human-readable
+* Computer-readable
+* Standard and easy-to-use [parser](https://developer.gnome.org/glib/2.30/glib-Key-value-file-parser.html) with UTF-8 support.
+* Already used by several tools - Several freedesktop.org specifications use key files now, e.g the [Desktop Entry Specification](http://freedesktop.org/Standards/desktop-entry-spec) and the [Icon Theme Specification](http://freedesktop.org/Standards/icon-theme-spec).
+
+### Example
+
+    # Metadata that use a bunch of config options
+    [some/path/comps.xml]
+    type=group
+    compress=true
+    compress-type=gz
+    unique-md-filenames=true
+    checksum=sha256
+    
+    # Metadata that use default settings
+    [some/path/bar.xml]    
+    
+    [updateinfo]
+    remove=true
+
+#### Notes
+
+* Lines beginning with a '#' and blank lines are considered comments.
+* If ``remove=true`` is used, all other config related to the record will be ignored.
