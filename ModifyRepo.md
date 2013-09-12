@@ -18,7 +18,7 @@
 * ``--remove`` behavior depends on current working directory. When ``--remove`` is used, modifyrepo try to remove specified file by path that is stored in repomd.xml (e.g. ``repodata/primary.xml``). So when modifyrepo is running from different working directory (e.g. one level up or directly in repodata/ dir) then although the record from repomd.xml is removed, the file physically still exists.
 * ``--checksum`` with bad param (e.g. ``foo``) causes modifyrepo crash with python traceback.
 * When ``--no-compress`` is used, both ``<checksum>`` and ``<open-checksum>`` elements are present.
- * The ``<open-checksum>`` shouldn't be there - See any metadata with groupfile. When metadata contains a compressed groupfile (type "group_gz") in most cases it contains also uncompressed groupfile (type "group") and record about this uncompressed file doesn't contain the ``<open-checksum>`` nor ``<open-size>``
+ * The ``<open-checksum>`` shouldn't be there - See any metadata with groupfile (e.g. [Fedora metadata](http://mirrors.syringanetworks.net/fedora/releases/19/Everything/x86_64/os/repodata/repomd.xml)). When metadata contains a compressed groupfile (type "group_gz") in most cases it contains also uncompressed groupfile (type "group") and record about this uncompressed file doesn't contain the ``<open-checksum>`` nor ``<open-size>``
 
 ## Proposed features of the modifyrepo_c
 
