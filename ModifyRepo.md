@@ -58,6 +58,7 @@ Benefits of the format:
     # Remove:
     #   [<metadata name>]
     #   remove=true
+    
     [updateinfo]
     remove=true
     
