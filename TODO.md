@@ -2,7 +2,7 @@
 * Refactoring: Rename constants of compression_wrapper module (e.g., CR_CW_COMPRESSION_SENTINEL -> CR_COMPRESSION_SENTINEL, etc.)
 * [DeltaRepo](https://github.com/Tojaj/createrepo_c/wiki/DeltaRepo)
  * Somewhere store info if should generate sqlite (maybe?)
-* C implementation of modifyrepo
+* [ModifyRepo](https://github.com/Tojaj/createrepo_c/wiki/ModifyRepo)
 
 ## Likely
 * Refactor createrepo_c and mergerepo_c (split the main() into smaller functions).
