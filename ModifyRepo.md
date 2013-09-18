@@ -39,6 +39,10 @@ Benefits of the format:
 
 ### Example
 
+    # Add:
+    #   [<path/to/file>]
+    #   <options>
+
     # Metadata that use a bunch of config options
     [some/path/comps.xml]
     type=group
@@ -51,8 +55,12 @@ Benefits of the format:
     # Metadata that use default settings
     [some/path/bar.xml]    
     
+    # Remove:
+    #   [<metadata name>]
+    #   remove=true
     [updateinfo]
     remove=true
+    
 
 ### Supported options
 
