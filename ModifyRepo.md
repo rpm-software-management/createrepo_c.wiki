@@ -28,7 +28,7 @@
 
 ## Syntax of the batch file
 
-Use GLib2 [key file](https://developer.gnome.org/glib/2.30/glib-Key-value-file-parser.html) format.
+Use GLib2 [key file](https://developer.gnome.org/glib/2.30/glib-Key-value-file-parser.html#glib-Key-value-file-parser.description) format.
 
 Benefits of the format:
 * Flexible and easy to extend
