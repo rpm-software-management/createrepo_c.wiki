@@ -26,7 +26,7 @@
 * Auto-detection if the simple or unique md filenames should be used.
 * Support for batch file
 
-## Proposed syntax of the batch file
+## Syntax of the batch file
 
 Use GLib2 [key file](https://developer.gnome.org/glib/2.30/glib-Key-value-file-parser.html) format.
 
