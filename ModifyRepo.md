@@ -53,7 +53,13 @@ Benefits of the format:
     new-name=group.xml
     
     # Metadata that use default settings
-    [some/path/bar.xml]    
+    [some/path/bar.xml]
+
+    # Metadata that use default settings
+    # But path is specified by 'path' option
+    # Useful in cases when path itself contains '[' or ']' character(s)
+    [some text]
+    path=some/path/foo[2].xml
     
     # Remove:
     #   [<metadata name>]
@@ -67,6 +73,7 @@ Benefits of the format:
 
 | Option name   | Description | Supported value(s) | Default |
 |---------------|-------------|--------------------|---------|
+| path          | 
 | type          | Type of the metadata | Any string | Based on filename |
 | remove        | Remove specified file/type from repodata | ``true`` or ``false`` | ``false`` |
 | compress      | Compress the new metadata before adding it to repo | ``true`` or ``false`` | ``true`` |
