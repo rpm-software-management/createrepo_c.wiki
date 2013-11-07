@@ -44,6 +44,7 @@ Example:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <removed>
+      <database primary="1" filelists="1" other="1" />
       <packages>
         <location href="packages/b/bar.rpm" base="http://barserver.com/repo/os" />
         <location href="packages/f/foo.rpm" />
