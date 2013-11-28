@@ -1,11 +1,11 @@
 ### Terminology:
 
-* MF - Metadata file - File listed in repomd.xml.
-* OF - Other file - File inside repodata/ directory but not listed in repomd.
+* **MF** - Metadata file - File listed in repomd.xml.
+* **OF** - Other file - File inside repodata/ directory but not listed in repomd.
 
-### Old behavior
+### Current (old) behavior
 
-Regardless if used with or without ``--update``. Createrepo(_c) output repodata/ looks like:
+Regardless if used with or without ``--update`` createrepo(_c) output ``repodata/`` looks like:
 
 * All OFs stay there with unmodified content.
 * Some MFs are regenerated. According to command line parameters at least the primary.xml, filelists.xml, other.xml, but other MFs like groupfile (--groupfile) or databases (--database) could be regenerated as well.
@@ -15,9 +15,9 @@ Regardless if used with or without ``--update``. Createrepo(_c) output repodata/
 
 ### New behavior
 
-Regardless if used with or without ``--update``. Createrepo_c output repodata/ should look like:
+Regardless if used with or without ``--update``, createrepo(_c) output repodata/ should look like:
 
-* All OFs stay there with unmodified content, but file's metadata like mtime may be differ.
+* All OFs stay there with unmodified content, but each file is a copy so the file's metadata like mtime, or number of hardlinks may be differ.
 * All MFs are regenerated or removed. (All files that were referenced by the previous repomd.xml but in the current version they aren't, are removed from the repodata/ directory)
 * All MFs are regular files, not symlinks. 
 * All MFs have a number of hardlink references equal to 1.
