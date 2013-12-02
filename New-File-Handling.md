@@ -22,6 +22,10 @@ Regardless if used with or without ``--update``, createrepo(_c) output repodata/
 * All MFs are regular files, not symlinks. 
 * All MFs have a number of hardlink references equal to 1.
 
+#### New behavior in a nutshell:
+
+* Files listed in repomd.xml will be removed, other files will be copied.
+
 ### Benefits of new behavior
 
 * Clearly and simple defined
