@@ -18,7 +18,7 @@ Regardless if used with or without ``--update`` createrepo(_c) output ``repodata
 Regardless if used with or without ``--update``, createrepo(_c) output repodata/ should look like:
 
 * All OFs stay there with unmodified content, but each file is a copy so the file's metadata like mtime, or number of hardlinks may be differ.
-* All MFs are regenerated or removed. (All files that were referenced by the previous repomd.xml but in the current version they aren't, are removed from the repodata/ directory)
+* All MFs are regenerated or removed. (All files that were referenced by the previous repomd.xml but in the current version they aren't present, are removed from the repodata/ directory)
 * All MFs are regular files, not symlinks. 
 * All MFs have a number of hardlink references equal to 1.
 
