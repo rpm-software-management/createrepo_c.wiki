@@ -6,13 +6,13 @@ a new version of a repodata.
 * Repodata could be pretty big (dozens or hundreds of megabytes).
 * Changes between two versions of repodata could be very small
 (a single deleted package).
-* Let's make a tool that could detect changes between two repodatas,
+* Let's make a tool that could detect changes between two repodata,
 generate its delta (diff) + tool that could apply this delta
 on the old repodata.
 
 ## Design ideas
 
-* Be a maximal compatible.
+* Maximal compatibility.
  * Avoid significant changes in the repomd.xml or other repodata files.
 * Repodelta delta itself is a repository.
 * Plugins - Generic DeltaRepo can create and apply delta files for primary, filelists and other. Delta from other repodata files (groupfile, prestodelta, ..) could be done via plugins.
@@ -25,37 +25,46 @@ File structure of a single delta repo looks like:
       |-primary.xml.gz
       |-filelists.xml.gz
       |-other.xml.gz
-      |-removed.xml.gz
+      |-deltametadata.xml.xz
       |-repomd.xml
 
 Where primary, filelists and other are in classical format but
 their content is composed only from changed or added packages.
 
-removed.xml will be described bellow.
+deltametadata.xml will be described bellow.
 
-### removed.xml.gz
+### deltametata.xml.gz
 
-This file contains:
-
- * Packages that were changed or removed.
- * Repodata files (files listed in repomd.xml) that were removed.
+This file contains records for each used plugin. It is considered as a persistent storage for delta plugins, which could store there important configuration and data which are necessary for further application.
 
 Example:
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <removed>
-      <database primary="1" filelists="1" other="1" />
-      <packages>
-        <location href="packages/b/bar.rpm" base="http://barserver.com/repo/os" />
-        <location href="packages/f/foo.rpm" />
-      </packages>
-      <files>
-        <location href="repodata/pkgorigins.gz">
-        <location href="repodata/foobar.gz" base="http://barserver.com/repo/os">
-      </files>
-    </removed>
+    <?xml version='1.0' encoding='UTF-8'?>
+    <deltametadata>
+      <usedplugins>
+        <plugin name="MainDeltaPlugin" version="1">
+          <removedpackage location_href="../packages/fake_bash-1.1.1-1.x86_64.rpm"/>
+          <metadata database="1" type="filelists"/>
+          <metadata database="1" original="1" type="other"/>
+          <metadata database="1" type="primary"/>
+        </plugin>
+      </usedplugins>
+    </deltametadata>
 
-**TODO:** Relax NG schema
+What a plugin stores in the deltametadata file depends on its needs! There is no prescription about what has to be stored by the plugin!
+
+Plugins cannot read/write/modify the deltametadata file on its own! This file is parsed by deltarepo and accessed via the PluginBundle object.
+
+#### Description of the above mentioned example:
+
+As you can see, a plugin with name "MainDeltaPlugin" (the core plugin for metadata of type: primary, primary_db, filelists, filelists_db, other and other_db) stores there a list of removed packages and list of notes about each metadata file which was processed.
+
+Each metadata element contains information like:
+ * Type of metadata on which this record is applied.
+ * Should be database generated (database attribute).
+ * Is the file in the delta repository a real delta or just copy of the original file (original attribute)
+
+**TODO:** Relax NG schema (?)
 
 ### repomd.xml
 
