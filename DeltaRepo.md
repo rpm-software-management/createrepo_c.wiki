@@ -68,21 +68,21 @@ Each metadata element contains information like:
 
 ### repomd.xml
 
-Classical repomd.xml, but with DeltaRepoId (Where to store RepoId/DeltaRepoId in repomd is examined bellow).
+Classical repomd.xml, but with contenthash (Examined bellow).
 
-### DeltaRepoId
+### Contenthash of deltarepo
 
-DeltaRepoId is an identifier of a DeltaRepo.
+Contenthash is case of Deltarepo is a string:
 
-*repoid_of_old_repo-repoid_of_new_repo*
+``contenthash_of_old_repo-contenthash_of_new_repo``
 
 Eg: ``5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d-b8d60e74c38b94f255c08c3fe5e10c166dcb52f2c4bfec6cae097a68fdd75e74``
 
-### RepoId
+### Contenthash of a repo
 
-RepoId is an identifier of a every non-delta repository.
+Contenthash is an identifier based on content of repo's ``primary.xml``.
 
-It is a SHA256 hash calculated from all packages in repository.
+It is a hash calculated from all packages listed in primary.xml.
 
 Calculation algorithm:
 
@@ -90,14 +90,17 @@ Calculation algorithm:
     for pkg in repo:
       # Assume that pkg.pkgId and pkg.location_href are never empty (has a None value)
       pkgids.append("%s%s%s", pkg.pkgId, pkg.location_href, pkg.location_base or '')
-    repoid = hashlib.new("sha256")
+    contenthash = hashlib.new("sha256")
     for pkgid in pkgids.sort():
-      repoid.update(pkgid)
-    return repoid.hexdigest()
+      contenthash.update(pkgid)
+    return contenthash.hexdigest()
 
-## Extra repodata files
+## "Extra" repodata files
 
-Extra repodata files are files except of:
+"Extra" repodata files are metadata files for which a sophisticated delta function is not currently provided.
+
+DeltaRepo currently could do a sophisticated deltas of base metadata files like:
+
 * primary.xml
 * filelists.xml
 * other.xml
@@ -113,15 +116,10 @@ Example of extra repodata files:
 * prestodelta.xml
 * ...
 
-For this files no delta is generated!
+### For this "unsupported" files the algorithm is used:
 
-If extra file were removed, it will be listed in removed.xml.
-
-If extra file were added, it will be included in DeltaRepo.
-
-If extra file were changed, it will be listed in removed.xml and new version included in DeltaRepo.
-
-TODO: In future, maybe use diff tool and only include diff, insted of full file.
+* If a file in the new repo is the same as the one in the old repo, just make a note to the ``deltametadata.xml`` that the old file should be used during delta application and don't include the file in to the deltarepo.
+* If a file in the new repo is different than the one in the old repo. Include copy of the new file to the deltarepo. (If file is not compressed, compress it first to save some space).
 
 ## Integration to the current repodata
 
@@ -154,7 +152,7 @@ Tree structure:
           |-repomd.xml
 
 **Notes:**
-* ``deltarepos/`` dir is outside of ``repodata/`` intentionally. (Main reason is to prevent downloading of unwanted deltas. Eg. when someone is using wget do recursively download current repodata.)
+* ``deltarepos/`` dir is outside of ``repodata/`` intentionally. (Main reason is to prevent downloading of unwanted deltas. E.g. when someone is using wget do recursively download current repodata.)
 
 ### deltarepo.xml
 
@@ -174,14 +172,14 @@ Tree structure:
 ## Needed changes in the current state of repodata
 
 ### repomd.xml
-We need to store current RepoId/DeltaRepoId.
+We need to store contenthash.
 
-#### Add new element "repoid"
+#### Add new element "contenthash"
 
     <?xml version="1.0" encoding="UTF-8"?>
     <repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
       <revision>1355393568</revision>
-      <repoid type="sha256">5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</repoid>
+      <contenthash type="sha256">5a8e6bbb940b151103b3970a26e32b8965da9e90a798b1b80ee4325308149d8d</contenthash>
       <data type="primary">
         ....
 
@@ -189,23 +187,39 @@ We need to store current RepoId/DeltaRepoId.
 
 ``./deltarepo repo1 repo2``
 
-* Create dir which has a DeltaRepoId as name and contain repository delta information.
+* Create dir which has a contenthash as name and contain repository delta information.
 
-``./deltarepo --apply delta repo``
+``./deltarepo --apply repo1 delta``
 
 * Applies delta to the repository
 
 ### Options:
-* ``-h, --help`` - Show help.
-* ``--version`` - Show version
-* ``-q, --quiet`` - Quiet mode
-* ``-v, --verbose`` - Verbose mode
-* ``-l, --list-datatypes`` - List datatypes for which delta is supported.
-* ``-o, --outputdir`` - Output dir
-* **Options for delta generation (default):**
- * ``-s, --skip=DATATYPE`` - Don't do delta of the datatype. Could be specified multiple times. (E.g.,  ``--skip=comps``)
- * ``-d --do-only=DATATYPE`` - Do delta only of the listed datatypes. Could be specified multiple times. (E.g., ``--do-only=primary``)
- * ``-t, --id-type=HASHTYPE`` - Hash function for the ids (RepoId and DeltaRepoId). Default is sha256.
-* **Options for delta applying:**
- * ``-a, --apply`` - Enable delta application mode.
- * ``-d, --database`` - Gen database.
+
+    $ ./deltarepo.py --help
+    usage: deltarepo.py [options] <first_repo> <second_repo>
+           deltarepo.py --apply <repo> <delta_repo>
+
+    Gen/Apply delta on yum repository.
+
+    positional arguments:
+      path1                 First repository
+      path2                 Second repository or delta repository
+
+    optional arguments:
+      -h, --help            show this help message and exit
+      --version             Show version number and quit.
+      -q, --quiet           Run in quiet mode.
+      -v, --verbose         Run in verbose mode.
+      -o DIR, --outputdir DIR
+                            Output directory.
+      -d, --database        Force database generation
+      --ignore-missing      Ignore missing metadata files. (The files that are
+                            listed in repomd.xml but physically doesn't exists)
+
+    Delta generation:
+      -t HASHTYPE, --id-type HASHTYPE
+                            Hash function for the ids (RepoId and DeltaRepoId).
+                            Default is sha256.
+
+    Delta application:
+      -a, --apply           Enable delta application mode.
