@@ -218,7 +218,7 @@ We need to store contenthash.
 
     Delta generation:
       -t HASHTYPE, --id-type HASHTYPE
-                            Hash function for the ids (RepoId and DeltaRepoId).
+                            Hash function for the ids (contenthash).
                             Default is sha256.
 
     Delta application:
