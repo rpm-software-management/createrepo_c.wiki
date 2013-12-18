@@ -4,7 +4,7 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ### Repodata updating (User)
 
-    updaterepo local_repo remote_repo
+    updaterepo [--target CONTENTHASH] local_repo deltarepos_or_deltarepo
 
 ``remote_repo`` could be:
 * **Deltarepos repository** - ``deltarepos/delaterepos.xml.xz`` exists
@@ -39,4 +39,15 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ### Repodata updating (User)
 
-* 
+* Analyze the ``local_repo``
+ * Get ``contenthash``
+ * Get the highest ``timestamp`` in the repodata.xml
+ * Get the list of available metadata files (primary, filelists, ...)
+* Try to download ``deltarepos/delaterepos.xml.xz`` or ``repodata/repomd.xml``.
+* If delaterepos.xml.xz was downloaded:
+ * Find the target contenthash, use the supplied CONTENTHASH or find out the most current.
+ * Found appropriate delta or chain of deltas that have to be used.
+ * Calculate expenses for this update (total downloaded size)
+* When we have a list of deltas that has to be applied, download them - sequentially
+ * Apply delta right after it is downloaded, simultaneously with downloading of the next delta.
+* Done
