@@ -8,8 +8,8 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ``remote_repo`` could be:
 * ***what*** - *how to identify this case*
-* **Regular repository without deltas** - ``repomd.xml`` without ``deltarepos`` metadata
-* **Regular repository with deltas** - ``repomd.xml`` with ``deltarepos`` metadata
+* **Regular repository without deltas** - path ``deltarepos/deltarepos.xml.xz`` doesn't exist on the mirror
+* **Regular repository with deltas** - path ``deltarepos/deltarepos.xml.xz`` exists on the mirror
 * **Delta repository** - ``contenthash`` tag with format ``hash_old-hash_new`` in ``repomd.xml`` 
 
 #### Options
