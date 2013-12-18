@@ -138,6 +138,8 @@ Tree structure:
       |   +-0w78as1r9r-043fds4red
       |   |   +-repodata
       |   |      |- ...
+      |   |
+      |   |-deltarepos.xml.xz
       |
       +-Packages
       |   |- ...
@@ -149,12 +151,9 @@ Tree structure:
           |-filelists.xml.gz
           |-other.sqlite.bz2
           |-other.xml.gz
-          |-deltarepos.xml.xz
           |-repomd.xml
 
 **Notes:**
-* ``deltarepos/`` dir is outside of ``repodata/`` intentionally. For reasons like:
- * Prevent unintentional downloading of deltarepos. E.g. Someone could use wget to do recursive download of repodata directory.
 * ``deltarepos.xml``
  * Compressed by ``xz`` because of its great compression ratio.
  * Present in ``repodata/`` directory in order not to break "verification chain" of repodatas. (checksum of ``repomd.xml`` is available from metalink, checksum of ``deltarepos.xml`` is available from the ``repomd.xml``, checksum of each ``repomd.xml`` of available deltarepos is available from the ``deltarepos.xml``)
