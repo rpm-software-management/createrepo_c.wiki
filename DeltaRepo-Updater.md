@@ -4,7 +4,13 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ### Repo updating (User)
 
-    updaterepo [options] local_repo remote_repo
+    updaterepo local_repo remote_repo
+
+``remote_repo`` could be:
+* ***what*** - *how to identify this case*
+* **Regular repository without deltas** - ``repomd.xml`` without ``deltarepos`` metadata
+* **Regular repository with deltas** - ``repomd.xml`` with ``deltarepos`` metadata
+* **Delta repository** - ``contenthash`` tag with format ``hash_old-hash_new`` in ``repomd.xml`` 
 
 #### Options
 
