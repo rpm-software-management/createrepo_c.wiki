@@ -2,7 +2,7 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ## CLI Interface
 
-### Repo updating (User)
+### Repodata updating (User)
 
     updaterepo local_repo remote_repo
 
@@ -16,7 +16,7 @@ Tool + python library for updating repositories with support for deltarepos.
 
 * ``--only METADATA_TYPE`` - Update only this metadata. Could be specified multiple times. (E.g. ``--only primary --only filelists``)
 
-### Delta repo generation (Administrator)
+### Delta repositories management  (Administrator)
 
 ``createdeltarepo [--no-deltarepos] old_repo new_repo deltarepos_directory``
 
@@ -28,3 +28,13 @@ Tool + python library for updating repositories with support for deltarepos.
 
 * If ``BASEDIR`` is specified. Paths in output ``deltarepos.xml`` will be generated relatively to this directory.
 * If ``FILE`` is specified, the output will be generated there.
+
+## Internal workflow
+
+### Delta repositories management (Administrator)
+
+* Make temporary directory ``/tmp/deltarepo-XXXXXX/``
+ * ``deltarepos_directory/`` could be public directory so it is better to do temporary directories somewhere else.
+* Generate delta repository
+* Move delta repository to the ``deltarepos_directory/``
+* Update/Create ``deltarepos.xml.xz`` file
