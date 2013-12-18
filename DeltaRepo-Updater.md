@@ -7,10 +7,8 @@ Tool + python library for updating repositories with support for deltarepos.
     updaterepo local_repo remote_repo
 
 ``remote_repo`` could be:
-* ***what*** - *how to identify this case*
-* **Regular repository without deltas** - path ``deltarepos/deltarepos.xml.xz`` doesn't exist on the mirror
-* **Regular repository with deltas** - path ``deltarepos/deltarepos.xml.xz`` exists on the mirror
-* **Delta repository** - ``contenthash`` tag with format ``hash_old-hash_new`` in ``repomd.xml`` 
+* **Deltarepos repository** - ``deltarepos/delaterepos.xml.xz`` exists
+* **Delta repository** - ``repodata/repomd.xml`` with ``contenthash`` tag in format ``hash_old-hash_new`` exists
 
 #### Options
 
@@ -29,7 +27,7 @@ Tool + python library for updating repositories with support for deltarepos.
 * If ``BASEDIR`` is specified. Paths in output ``deltarepos.xml`` will be generated relatively to this directory.
 * If ``FILE`` is specified, the output will be generated there.
 
-## Internal workflow
+## Internal implementation
 
 ### Delta repositories management (Administrator)
 
@@ -38,3 +36,7 @@ Tool + python library for updating repositories with support for deltarepos.
 * Generate delta repository
 * Move delta repository to the ``deltarepos_directory/``
 * Update/Create ``deltarepos.xml.xz`` file
+
+### Repodata updating (User)
+
+* 
