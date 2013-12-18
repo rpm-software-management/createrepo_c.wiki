@@ -12,13 +12,15 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ### Delta repo generation (Administrator)
 
-    createdeltarepo [options] [--targetrepo TARGET_REPO] old_repo new_repo deltarepos_directory
+    createdeltarepo [--targetrepo TARGET_REPO] old_repo new_repo deltarepos_directory
 
-Make delta ``old_repo -> new_repo``. Store it to the ``deltarepos_directory``. Append the new deltarepo's record to the ``TARGET_REPO``'s ``deltarepos.xml`` and regenerate ``repomd.xml`` of the ``TARGET_REPO`` (because of ``deltarepos.xml`` has been changed).
+* Make delta ``old_repo -> new_repo``. Store it to the ``deltarepos_directory``.
+* If ``TARGET_REPO`` is specified, appens the new deltarepo's record to the ``TARGET_REPO``'s ``deltarepos.xml`` and regenerate ``repomd.xml`` of the ``TARGET_REPO`` (because of ``deltarepos.xml`` has been changed).
 
-    createdeltarepo --gendeltarepos [--targetrepo TARGET_REPO] deltarepos_directory [deltarepos_directory2 ...]
+    createdeltarepo --gendeltarepos [--basedir BASEDIR] [-o FILE | --targetrepo TARGET_REPO] deltarepos_directory [deltarepos_directory2 ...]
 
-    -o FILE            Output file
+* If ``BASEDIR`` is specified. Paths in output ``deltarepos.xml`` will be generated relatively to this directory.
+* If ``FILE`` is specified, the output will be generated there. If ``TARGET_REPO`` is specified, then the generated ``deltarepos.xml`` will be appended to the repo (or overwritten if deltarepos.xml already exists). And the ``repomd.xml`` of the TARGET_REPO will be regenerated.
 
 ## Python interface
 
