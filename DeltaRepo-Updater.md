@@ -32,4 +32,4 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ## Notes
 
-* deltarepos could be 
+* Deltarepo library/tool has to ignore metadata with type "deltarepos". Otherwise there could be a "Chicken or the egg" problem.
