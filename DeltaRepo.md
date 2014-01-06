@@ -165,10 +165,14 @@ Tree structure:
       <deltarepo id-type="sha256" from="ei7as764ly" to="043fds4red">
         <location href="deltarepos/ei7as764ly-043fds4red" />
         <size>15432</size>
+        <revision src="1387077214" dst="1387087288" />
+        <highest-timestamp src="1387075214" dst="1387086288" />
       </deltarepo>
       <deltarepo id-type="sha256" from="0w78as1r9r" to="043fds4red">
         <location href="deltarepos/0w78as1r9r-043fds4red" />
         <size>7869</size>
+        <revision src="1387077745" dst="1387087288" />
+        <highest-timestamp src="1387075417" dst="1387086288" />
       </deltarepo>
     </deltarepos>
 
