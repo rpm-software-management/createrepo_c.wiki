@@ -22,10 +22,9 @@ Tool + python library for updating repositories with support for deltarepos.
 * By default, a record for the new deltarepo is added to the ``deltarepos_directory/deltarepos.xml.xz`` file (if the file doesn't exists, it is created).
 * If ``--no-deltarepos`` option is used, then the ``deltarepos_directory/deltarepos.xml.xz`` is neither updated nor created.
 
-``createdeltarepo --gendeltareposfile [--basedir BASEDIR] [-o FILE] deltarepos_directory [deltarepos_directory2 ...]``
+``createdeltarepo --gendeltareposfile [-o DIR] deltarepos_directory``
 
-* If ``BASEDIR`` is specified. Paths in output ``deltarepos.xml`` will be generated relatively to this directory.
-* If ``FILE`` is specified, the output will be generated there.
+* If ``DIR`` is specified, the output will be generated there.
 
 ## Internal implementation
 
