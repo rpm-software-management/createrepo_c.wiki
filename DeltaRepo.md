@@ -35,14 +35,14 @@ deltametadata.xml will be described bellow.
 
 ### deltametata.xml.gz
 
-This file contains records for each used plugin. It is considered as a persistent storage for delta plugins, which could store there important configuration and data which are necessary for further application.
+This file contains records for each used plugin. It is considered as a persistent storage for delta plugins, which could store here an important configuration and data which are necessary for further application.
 
 Example:
 
     <?xml version='1.0' encoding='UTF-8'?>
     <deltametadata>
       <usedplugins>
-        <plugin name="MainDeltaPlugin" version="1">
+        <plugin name="MainDeltaPlugin" version="1" src_contenthash="abc" dst_contenthash="bcd">
           <removedpackage location_href="../packages/fake_bash-1.1.1-1.x86_64.rpm"/>
           <metadata database="1" type="filelists"/>
           <metadata database="1" original="1" type="other"/>
@@ -51,9 +51,9 @@ Example:
       </usedplugins>
     </deltametadata>
 
-What a plugin stores in the deltametadata file depends on its needs! There is no prescription about what has to be stored by the plugin!
+Each `<plugin>` element should have `name` and `version` attribute. Other attributes can added by plugin with no limitation. What a plugin stores in the deltametadata file depends on its needs. There is no prescription about what has to be stored by the plugin.
 
-Plugins cannot read/write/modify the deltametadata file on its own! This file is parsed by deltarepo and accessed via the PluginBundle object.
+Plugins must not read/write/modify the deltametadata file on its own! This file is parsed by deltarepo and accessed via the PluginBundle object.
 
 #### Description of the above mentioned example:
 
