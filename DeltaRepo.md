@@ -162,19 +162,19 @@ Tree structure:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <deltarepos>
-      <deltarepo hash-type="sha256" from="ei7as764ly" to="043fds4red">
+      <deltarepo>
         <location href="deltarepos/ei7as764ly-043fds4red" />
         <revision src="1387077214" dst="1387087288" />
         <size>15432</size>
         <highest-timestamp src="1387075214" dst="1387086288" />
-        <plugin name="MainDeltaPlugin" version="1" src_contenthash="abc" dst_contenthash="bcd">
+        <plugin name="MainDeltaPlugin" version="1" contenthash_type="sha256" src_contenthash="ei7as764ly" dst_contenthash="043fds4red">
       </deltarepo>
-      <deltarepo hash-type="sha256" from="0w78as1r9r" to="043fds4red">
+      <deltarepo>
         <location href="deltarepos/0w78as1r9r-043fds4red" />
         <revision src="1387077745" dst="1387087288" />
         <size>7869</size>
         <highest-timestamp src="1387075417" dst="1387086288" />
-        <plugin name="MainDeltaPlugin" version="1" src_contenthash="etf" dst_contenthash="bcd">
+        <plugin name="MainDeltaPlugin" version="1" contenthash_type="sha256" src_contenthash="0w78as1r9r" dst_contenthash="043fds4red">
       </deltarepo>
     </deltarepos>
 
