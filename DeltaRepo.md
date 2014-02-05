@@ -169,15 +169,15 @@ Tree structure:
         <location href="deltarepos/ei7as764ly-043fds4red" />
         <revision src="1387077214" dst="1387087288" />
         <size>15432</size>
-        <highest-timestamp src="1387075214" dst="1387086288" />
-        <plugin name="MainDeltaPlugin" version="1" contenthash_type="sha256" src_contenthash="ei7as764ly" dst_contenthash="043fds4red">
+        <contenthash type="sha256" type="sha256" src="ei7as764ly" dst="043fds4red" />
+        <timestamp src="1387075214" dst="1387086288" />
       </deltarepo>
       <deltarepo>
         <location href="deltarepos/0w78as1r9r-043fds4red" />
-        <revision src="1387077745" dst="1387087288" />
         <size>7869</size>
-        <highest-timestamp src="1387075417" dst="1387086288" />
-        <plugin name="MainDeltaPlugin" version="1" contenthash_type="sha256" src_contenthash="0w78as1r9r" dst_contenthash="043fds4red">
+        <revision src="1387077745" dst="1387087288" />
+        <contenthash type="sha256" src="0w78as1r9r" dst="043fds4red" />
+        <timestamp src="1387075417" dst="1387086288" />
       </deltarepo>
     </deltarepos>
 
