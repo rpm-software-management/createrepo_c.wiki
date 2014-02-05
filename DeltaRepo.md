@@ -41,8 +41,8 @@ Example:
 
     <?xml version='1.0' encoding='UTF-8'?>
     <deltametadata>
-      <revision src="123" dst="456"> <!-- Revision -->
-      <contenthash src="abc" dst="bcd"> <!-- Content hash -->
+      <revision src="123" dst="456">
+      <contenthash src="abc" dst="bcd">
       <timestamp src="120" dst="450"> <!-- The highest timestamp from metadata -->
       <usedplugins>
         <plugin name="MainDeltaPlugin" version="1" src_contenthash="abc" dst_contenthash="bcd" contenthash_type="sha256">
