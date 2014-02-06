@@ -166,18 +166,28 @@ Tree structure:
     <?xml version="1.0" encoding="UTF-8"?>
     <deltarepos>
       <deltarepo>
-        <location href="deltarepos/ei7as764ly-043fds4red" />
+        <location href="deltarepos/deltarepo-1387087418-iUpWS4" />
         <revision src="1387077214" dst="1387087288" />
         <size>15432</size>
         <contenthash type="sha256" type="sha256" src="ei7as764ly" dst="043fds4red" />
         <timestamp src="1387075214" dst="1387086288" />
+        <repomd>
+          <timestamp>1387087412</timestamp>
+          <size>4314</size>
+          <checksum type="sha256">9d2c14fb2</checksum>
+        </repomd>
       </deltarepo>
       <deltarepo>
-        <location href="deltarepos/0w78as1r9r-043fds4red" />
+        <location href="deltarepos/deltarepo-1387087345-XDsFe4" />
         <size>7869</size>
         <revision src="1387077745" dst="1387087288" />
         <contenthash type="sha256" src="0w78as1r9r" dst="043fds4red" />
         <timestamp src="1387075417" dst="1387086288" />
+        <repomd>
+          <timestamp>1387087340</timestamp>
+          <size>4275</size>
+          <checksum type="sha256">eo38KMbYO4</checksum>
+        </repomd>
       </deltarepo>
     </deltarepos>
 
