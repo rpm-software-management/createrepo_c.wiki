@@ -16,25 +16,25 @@ Tool + python library for updating repositories with support for deltarepos.
 
 ### Delta repositories management  (Administrator)
 
-``createdeltarepo [--no-deltarepos] old_repo new_repo deltarepos_directory``
+``managedeltarepos [options] <old_repo> <new_repo> [deltarepos_dir]``
 
-* Make delta ``old_repo -> new_repo``. Store it to the ``deltarepos_directory``.
-* By default, a record for the new deltarepo is added to the ``deltarepos_directory/deltarepos.xml.xz`` file (if the file doesn't exists, it is created).
-* If ``--no-deltarepos`` option is used, then the ``deltarepos_directory/deltarepos.xml.xz`` is neither updated nor created.
+* Make delta ``old_repo -> new_repo``. Store it to the ``deltarepos_dir``.
+* If no ``deltarepos_dir`` is specified, the current working directory is used.
+* The record for the newly created deltarepo is added to the ``deltarepos_dir/deltarepos.xml.xz`` file (if the file doesn't exists, it will be created).
 
-``createdeltarepo --gendeltareposfile [-o DIR] deltarepos_directory``
+``createdeltarepo --gendeltareposfile [-o|--outputdir DIR] <deltarepos_dir>``
 
-* If ``DIR`` is specified, the output will be generated there.
+* If ``DIR`` is specified, the delaterepos.xml will be generated there (existing deltarepos.xml will be overwritten).
 
 ## Internal implementation
 
 ### Delta repositories management (Administrator)
 
-* Make temporary directory ``/tmp/deltarepo-XXXXXX/``
- * ``deltarepos_directory/`` could be public directory so it is better to do temporary directories somewhere else.
+* Make temporary directory ``/tmp/deltarepo-timestamp-XXXXXX/``
+ * ``deltarepos_dir/`` could be public directory so it is better to do temporary directories somewhere else.
 * Generate delta repository
-* Move delta repository to the ``deltarepos_directory/``
-* Update/Create ``deltarepos.xml.xz`` file
+* Move delta repository to the ``deltarepos_dir/``
+* Update/Create ``deltarepos.xml.xz`` file in the ``deltarepos_dir/``
 
 ### Repodata updating (User)
 
