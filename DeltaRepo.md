@@ -159,7 +159,6 @@ Tree structure:
 **Notes:**
 * ``deltarepos.xml``
  * Compressed by ``xz`` because of its great compression ratio.
- * Present in ``repodata/`` directory in order not to break "verification chain" of repodatas. (checksum of ``repomd.xml`` is available from metalink, checksum of ``deltarepos.xml`` is available from the ``repomd.xml``, checksum of each ``repomd.xml`` of available deltarepos is available from the ``deltarepos.xml``)
 
 ### deltarepos.xml
 
