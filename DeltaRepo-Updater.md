@@ -41,7 +41,8 @@ Tool + python library for updating repositories with support for deltarepos.
  * Get the highest ``timestamp`` in the repodata.xml
  * Get ``contenthash``
  * Get the list of available metadata files (primary, filelists, ...)
-* Try to download ``deltarepos/delaterepos.xml.xz`` or ``repodata/repomd.xml``.
+* Download the current ``repomd.xml`` from the remote repository
+* Download the current ``deltarepos/delaterepos.xml.xz``
 * If delaterepos.xml.xz was downloaded:
  * Find the target contenthash, use the supplied CONTENTHASH or find out the most current.
  * Found appropriate delta or chain of deltas that have to be used.
