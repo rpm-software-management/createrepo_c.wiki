@@ -94,7 +94,7 @@ Calculation algorithm:
       # Assume that pkg.pkgId and pkg.location_href are never empty (has a None value)
       pkgids.append("%s%s%s", pkg.pkgId, pkg.location_href, pkg.location_base or '')
     contenthash = hashlib.new("sha256")
-    for pkgid in pkgids.sort():
+    for pkgid in sorted(pkgids):
       contenthash.update(pkgid)
     return contenthash.hexdigest()
 
