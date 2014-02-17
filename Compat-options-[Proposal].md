@@ -6,7 +6,16 @@ Currently createrepo_c tends to mimic these behavior patterns. But I feel that t
 
 ### Weird management of old metadata during --update
 
-If you want to update a repo with --update option, by default will be removed:
-primary.xml, filelists.xml, other.xml and their sqlite equivalents primary.sqlite, filelists.sqlite, other.sqlite. But any other metadata stay in the 'repodata/' directory!
+During update with ``--update`` option, the original createrepo removes:
+primary.xml, filelists.xml, other.xml and their sqlite equivalents primary.sqlite, filelists.sqlite, other.sqlite. But any other metadata stay untouched in the 'repodata/' directory!
 
-So for example: if you do a repo update every week, and during every update you are adding the new comps file (--groupfile), then after few weeks you will have a bunch of comps file in the ``repodata/`` directory. Because nothing (except the above listed metadata files = primary, filelists, others and their sqlite equivalents) is removed!
+This situation is even more awkward, because such retained old metadata files are not listed in repomd.xml and just reside in the ``repodata/`` unreferenced.
+
+So for example: if you do a repo update every week, and during every update you add a new comps file (--groupfile), then after few weeks you will have a bunch of comps file in the ``repodata/`` directory. Because nothing (except the above listed metadata files = primary, filelists, others and their sqlite equivalents) is removed!
+
+#### Createrepo_c behaviour:
+By default, during update (``--update``) all metadata listed in the repomd.xml will be removed. This behavior can be changed by ``--retain-old-md`` which, if used, leaves all old metadata files in the ``repodata/`` dir.
+
+Idea of this solution is that run of ``createrepo_c`` or ``createrepo_c --update`` should provide same results = The content of ``repodata/`` should be the same.
+
+A little deviation from the idea is that createrepo_c keeps in the ``repodata/`` directory all files that are there but not referenced by the ``repomd.xml``. Its because the createrepo_c don't want to destroy data that user could put there by some mistake.
