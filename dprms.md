@@ -103,6 +103,8 @@ The old ``prestodelta`` file is still available in ``repodata/`` directory, but 
 
 ### Simplified workflow
 
+#### drpms generation
+
 * For listed ``oldpackagedirs`` prepare list of available (old) rpm files
  * Skip files that are bigger then ``max_delta_rpm_size``
  * Of course skip files that are no rpm packages
@@ -112,6 +114,14 @@ The old ``prestodelta`` file is still available in ``repodata/`` directory, but 
  * Skip "old packages" that are newer or the same as the current one.
  * Skip "old packages" if ``name`` or ``arch`` doesn't match the current one.
  * Create drpm and place it to the ``deltadir``
+
+#### prestodelta metadata generation
+
+See: ``generate_delta_xml`` in ``createrepo/__init__.py``.
+
+* Iterate over the ``.drpm``s in the ``deltadir``
+ * Generate XML chunk for each package **NOTE:** These chunks must be grouped by the "target" (new) package.
+ * Write the whole ``prestodelta`` metadata file
 
 ### Notes:
 
