@@ -6,7 +6,7 @@
 * ``--read-pkgs-list=READ_PKGS_LIST`` output the paths to the pkgs actually read useful with ``--update``
 * ``--max-delta-rpm-size=MAX_DELTA_RPM_SIZE`` max size of an rpm that to run deltarpm against (in bytes)
 
-## Behavior
+## createrepo behavior
 
     # ./ is empty directory
     createrepo --delta .
