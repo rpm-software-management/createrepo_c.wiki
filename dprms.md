@@ -1,10 +1,15 @@
 ## Related options
 
 * ``--deltas``
+ * Default value: ``False``
 * ``--oldpackagedirs=OLDPACKAGE_PATHS`` paths to look for older pkgs to delta against
+ * Can be specified multiple times!
+ * Default value: ``[]``
 * ``--num-deltas=NUM_DELTAS`` the number of older versions to make deltas against
+ * Default value: ``1``
 * ``--read-pkgs-list=READ_PKGS_LIST`` output the paths to the pkgs actually read useful with ``--update``
 * ``--max-delta-rpm-size=MAX_DELTA_RPM_SIZE`` max size of an rpm that to run deltarpm against (in bytes)
+ * Default value: ``100000000``
 
 ## createrepo behavior
 
