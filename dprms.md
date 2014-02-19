@@ -90,11 +90,28 @@ New ``prestodelta`` metadata contains 3 records for the files in ``drpms/``
 
 The old ``prestodelta`` file is still available in ``repodata/`` directory, but not referenced by ``repomd.xml`` any more. **<- Createrepo bug**
 
-## createrepo workflow
+## createrepo drpms handling implementation
+
+### Important functions
 
     main() (./genpkgmetadata.py)
     +-- MetaDataGenerator.doPkgMetadata() (./createrepo/__init__.py)
-       +-- MetaDataGenerator._do_delta_rpm_package() (./createrepo/__init__.py)
+       +-- MetaDataGenerator.writeMetadataDocs (./createrepo/__init__.py)
+          +-- MetaDataGenerator._do_delta_rpm_package() (./createrepo/__init__.py)
+       +-- MetaDataGenerator.closeMetadataDocs (./createrepo/__init__.py)
+          +-- MetaDataGenerator.generate_delta_xml() (./createrepo/__init__.py)
+
+### Simplified workflow
+
+* For listed ``oldpackagedirs`` prepare list of available (old) rpm files
+ * Skip files that are bigger then ``max_delta_rpm_size``
+ * Of course skip files that are no rpm packages
+* During iteration over packages that are to be processed, for each package:
+ * If the package is bigger then ``max_delta_rpm_size`` skip it
+ * Try to find matching old packages in the list created during previous step (candidates are searched by name - by prefix of basefilename)
+ * Skip "old packages" that are newer or the same as the current one.
+ * Skip "old packages" if ``name`` or ``arch`` doesn't match the current one.
+ * Create drpm and place it to the ``deltadir``
 
 ### Notes:
 
