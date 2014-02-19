@@ -98,9 +98,10 @@ The old ``prestodelta`` file is still available in ``repodata/`` directory, but 
 
 ### Notes:
 
+* New rpm files bigger then ``max_delta_rpm_size`` are skiped
+* Old rpm files bigger then ``max_delta_rpm_size`` are skiped
 * To be candidate for delta, the new and old package must:
  * have the same name and arch
  * not be exactly the same
  * the old package must has got less version (NVR)
-* New rpm files bigger then ``max_delta_rpm_size`` are skiped
-* Old rpm files bigger then ``max_delta_rpm_size`` are skiped
+* For valid packages ``deltarpms.create_drpm`` is called
