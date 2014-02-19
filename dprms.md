@@ -89,3 +89,18 @@ empty ``prestodelta`` metadata are generated (and present in ``repomd.xml``)
 New ``prestodelta`` metadata contains 3 records for the files in ``drpms/``
 
 The old ``prestodelta`` file is still available in ``repodata/`` directory, but not referenced by ``repomd.xml`` any more. **<- Createrepo bug**
+
+## createrepo workflow
+
+    main() (./genpkgmetadata.py)
+    +-- MetaDataGenerator.doPkgMetadata() (./createrepo/__init__.py)
+       +-- MetaDataGenerator._do_delta_rpm_package() (./createrepo/__init__.py)
+
+### Notes:
+
+* To be candidate for delta, the new and old package must:
+ * have the same name and arch
+ * not be exactly the same
+ * the old package must has got less version (NVR)
+* New rpm files bigger then ``max_delta_rpm_size`` are skiped
+* Old rpm files bigger then ``max_delta_rpm_size`` are skiped
