@@ -72,3 +72,15 @@ empty ``prestodelta`` metadata are generated (and present in ``repomd.xml``)
 ``primary.xml`` contains no packages
 
 ---
+
+    # "./" contains "sos-1.8-14.fc11.noarch.rpm"
+    # "drpms/" contains sos-1.8-[69].fc11_1.8-10.fc11.noarch.drpm from previous run
+    # "../myold/" contains sos-1.8-[69].fc11.noarch.rpm
+    createrepo --delta --oldpackagedirs ../myold/ --num-deltas=1 .
+
+
+``drpms/`` directory contains ``sos-1.8-6.fc11_1.8-10.fc11.noarch.drpm`` and ``sos-1.8-9.fc11_1.8-10.fc11.noarch.drpm`` and ``sos-1.8-9.fc11_1.8-14.fc11.noarch.drpm``
+
+New ``prestodelta`` metadata contains 3 records for the files in ``drpms/``
+
+The old ``prestodelta`` file is still available in ``repodata/`` directory, but not referenced by ``repomd.xml`` any more. **<- Createrepo bug**
