@@ -121,7 +121,7 @@ See: ``generate_delta_xml`` in ``createrepo/__init__.py``.
 
 * Iterate over the ``.drpm``s in the ``deltadir``
  * Generate XML chunk for each package **NOTE:** These chunks must be grouped by the "target" (new) package.
- * Write the whole ``prestodelta`` metadata file
+ * Gen the whole ``prestodelta`` metadata file
 
 ### Notes:
 
