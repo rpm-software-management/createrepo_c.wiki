@@ -15,12 +15,60 @@ empty ``drpms/`` directory is created
 
 empty ``prestodelta`` metadata are generated (and present in ``repomd.xml``)
 
+---
+
     # "./" is empty directory
     # "../myold/" contains sos-1.8-[69].fc11.noarch.rpm
     createrepo --delta --oldpackagedirs ../myold/ .
 
-When ``drpms/`` directory exists, its content is reused - ``prestodelta`` metadata are generated
+empty ``drpms/`` directory is created
 
-    createrepo --delta .
+empty ``prestodelta`` metadata are generated (and present in ``repomd.xml``)
 
-When ``drpms/`` directory exists, its content is reused - ``prestodelta`` metadata are generated
+---
+
+    # "./" contains sos-1.8-10.fc11.noarch.rpm
+    # "../myold/" contains sos-1.8-[69].fc11.noarch.rpm
+    createrepo --delta --oldpackagedirs ../myold/ .
+
+``drpms/`` directory contains ``sos-1.8-9.fc11_1.8-10.fc11.noarch.drpm``
+
+``prestodelta`` contains 1 record for the file in ``drpms/``
+
+---
+
+    # "./" contains sos-1.8-10.fc11.noarch.rpm
+    # "../myold/" contains sos-1.8-[69].fc11.noarch.rpm
+    createrepo --delta --oldpackagedirs ../myold/ --num-deltas=2 .
+
+``drpms/`` directory contains ``sos-1.8-6.fc11_1.8-10.fc11.noarch.drpm`` and ``sos-1.8-9.fc11_1.8-10.fc11.noarch.drpm``
+
+``prestodelta`` contains 2 records for the files in ``drpms/``
+
+---
+
+    # "./" contains sos-1.8-10.fc11.noarch.rpm
+    # "drpms/" contains sos-1.8-[69].fc11_1.8-10.fc11.noarch.drpm from previous run
+    # "../myold/" contains sos-1.8-[69].fc11.noarch.rpm
+    createrepo --delta --oldpackagedirs ../myold/ --num-deltas=1 .
+
+
+``drpms/`` directory contains ``sos-1.8-6.fc11_1.8-10.fc11.noarch.drpm`` and ``sos-1.8-9.fc11_1.8-10.fc11.noarch.drpm``
+
+``prestodelta`` contains 2 records for the files in ``drpms/``
+
+---
+
+    # "./" contains ONLY "drpms/" directory and no files
+    # "drpms/" contains sos-1.8-[69].fc11_1.8-10.fc11.noarch.drpm from previous run
+    # "../myold/" contains sos-1.8-[69].fc11.noarch.rpm
+    createrepo --delta --oldpackagedirs ../myold/ --num-deltas=1 .
+
+
+``drpms/`` directory contains ``sos-1.8-6.fc11_1.8-10.fc11.noarch.drpm`` and ``sos-1.8-9.fc11_1.8-10.fc11.noarch.drpm``
+
+``prestodelta`` contains 2 records for the files in ``drpms/``
+
+``primary.xml`` contains no packages
+
+---
