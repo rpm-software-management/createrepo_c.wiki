@@ -147,8 +147,9 @@ See: ``generate_delta_xml`` in ``createrepo/__init__.py``.
 
 ## Parallel creation
 
-Author: Ian Mcleod
-Message on mailing list: http://lists.baseurl.org/pipermail/yum-devel/2014-February/010580.html
+**Author:** Ian Mcleod
+
+**Message on mailing list:** http://lists.baseurl.org/pipermail/yum-devel/2014-February/010580.html
 
 Simplified workflow:
 
