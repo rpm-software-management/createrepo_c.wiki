@@ -48,6 +48,12 @@ You can run your program ``prog`` and then set watch its memory run-time CPU and
 
     top -d 0.2 -p $(ps -A | grep prog | awk '{print $1}')
 
+#### Notes
+
+* **VIRT -- Virtual Image (kb)** The  total  amount  of  virtual  memory  used  by the task. It includes all code, data and shared libraries  plus  pages  that have  been  swapped out and pages that have been mapped but not used.
+* **RES  --  Resident size (kb)** The non-swapped physical memory a task has used.
+* **SHR  --  Shared Mem size (kb)** The amount of shared memory used by a task.  It simply reflects memory that could be potentially shared with other processes.
+
 ### Time
 
 Simple resource usage. Its returns three time values:
