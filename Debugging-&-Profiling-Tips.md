@@ -3,6 +3,7 @@
 * [Valgrind](http://valgrind.org/) - Holy grail of debugging :)
 * [Valgrind Massif](http://valgrind.org/docs/manual/ms-manual.html) - Heap profiler
 * [GooglePerformanceTools (gperftools)](http://code.google.com/p/gperftools/wiki/GooglePerformanceTools) - Fast, multi-threaded malloc() and nifty performance analysis tools
+* [Qt Creator](http://qt-project.org/downloads) - Great IDE, with great debugging capabilities (it uses GDB), it provide also stuff like Valgrind memchecking and profiling. And whole this functionality is available in pretty GUI!
 
 ### Additional compilation options
 
