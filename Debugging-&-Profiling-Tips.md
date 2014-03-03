@@ -37,7 +37,8 @@ A heap profiler
 
 #### Useful options
 
-* ``--stacks=<yes|no> [default: no]`` - Specifies whether stack profiling should be done.
+* ``--stacks=yes`` - Specifies whether stack profiling should be done.
+* ``--pages-as-heap=yes`` - By default massif measures only memory allocated by hi-level function like malloc, calloc, new, etc. System calls like mmap, mremap, and brk are not measured by default. This options enables this measurement. This will lead to measure all memory in process.
 
 #### Useful options for ms_print
 
