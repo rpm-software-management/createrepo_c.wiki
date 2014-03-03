@@ -71,3 +71,7 @@ Simple resource usage. Its returns three time values:
 -
 
     time prog
+
+## Useful links
+
+* http://qt-project.org/wiki/Profiling-and-Memory-Checking-Tools
