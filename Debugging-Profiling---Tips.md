@@ -52,8 +52,10 @@ You can run your program ``prog`` and then set watch its memory run-time CPU and
 
 Simple resource usage. Its returns three time values:
 
-* real - Elapsed real time between invocation and termination.
-* user - User CPU time (the sum of the  tms_utime  and  tms_cutime values in a struct tms as returned by times(2))
-* sys - System CPU time (the sum of the tms_stime and tms_cstime values in a struct tms as returned by times(2))
+* **real** - Elapsed real time between invocation and termination.
+* **user** - User CPU time (the sum of the  tms_utime  and  tms_cutime values in a struct tms as returned by times(2))
+* **sys** - System CPU time (the sum of the tms_stime and tms_cstime values in a struct tms as returned by times(2))
+
+-
 
     time prog
