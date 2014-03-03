@@ -91,3 +91,4 @@ TIME="\nMaximum resident set size of the process during its lifetime: %M Kbytes\
 ## Useful links
 
 * http://qt-project.org/wiki/Profiling-and-Memory-Checking-Tools
+* http://wiki.eclipse.org/Linux_Tools_Project/Valgrind/User_Guide
