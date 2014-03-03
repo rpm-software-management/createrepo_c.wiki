@@ -151,7 +151,7 @@ See: ``generate_delta_xml`` in ``createrepo/__init__.py``.
 
 **Message on mailing list:** http://lists.baseurl.org/pipermail/yum-devel/2014-February/010580.html
 
-Simplified workflow:
+### Simplified workflow:
 
 * List of candidate packages sort by payload size
  * Done by multiprocessing
