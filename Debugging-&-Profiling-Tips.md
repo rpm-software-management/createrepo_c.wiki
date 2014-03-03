@@ -71,7 +71,7 @@ You can run your program ``prog`` and then set watch its memory run-time CPU and
 
 ### Time
 
-Simple resource usage. Its returns three time values:
+Simple resource usage. Without parameters it returns three time values:
 
 * **real** - Elapsed real time between invocation and termination.
 * **user** - User CPU time (the sum of the  tms_utime  and  tms_cutime values in a struct tms as returned by times(2))
@@ -80,6 +80,12 @@ Simple resource usage. Its returns three time values:
 -
 
     time prog
+
+If you wanna see more information, set the ``TIME`` environ variable with formatting string.
+
+For example:
+
+TIME="\nMaximum resident set size of the process during its lifetime: %M Kbytes\nAverage resident set size of the process: %t\nAverage total (data+stack+text) memory use of the process: %K\nAverage size of the process's unshared data area: %D\nAverage size of the process's unshared stack space: %p\nAverage size of the process's shared text space: %X\n\n"
 
 ## Useful links
 
