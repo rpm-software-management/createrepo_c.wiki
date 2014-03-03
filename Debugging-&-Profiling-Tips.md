@@ -34,6 +34,10 @@ A heap profiler
     # And then
     ms_print massif.out.12345
 
+#### Useful options
+
+* ``--stacks=<yes|no> [default: no]`` - Specifies whether stack profiling should be done.
+
 #### Useful options for ms_print
 
 * ``--threshold=50.0`` - Allocation tree entries that account for less than this will be aggregated. (e.g. ``ms_print --threshold=50.0 massif.out.12345``)
