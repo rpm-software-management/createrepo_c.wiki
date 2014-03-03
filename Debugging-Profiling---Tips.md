@@ -14,11 +14,28 @@ For example for gperftools use:
 
 ### Valgrind
 
-    valgrind ./program
+    valgrind prog
 
 If the program uses Glib2 library, there can be a lot of false positives. So use the command instead:
 
-    G_SLICE=always-malloc G_DEBUG=gc-friendly valgrind ./program
+    G_SLICE=always-malloc G_DEBUG=gc-friendly valgrind prog
 
 **Tip:** Add this line to your ``~/.bashrc``: ``alias gvalgrind='G_SLICE=always-malloc G_DEBUG=gc-friendly valgrind'`` and use ``gvalgrind`` instead of ``valgrind``.
 
+#### Useful options
+
+* ``--leak-check=full`` - show details for each definitely lost or possibly lost block, including where it was allocated
+
+### Valgrind - Massif
+
+A heap profiler
+
+    valgrind --tool=massif prog
+    # And then
+    ms_print massif.out.12345
+
+### gperftools
+
+    HEAPCHECK=normal prog           # Heap checker
+    HEAPPROFILE=/tmp/netheap prog   # Heap profiler
+    CPUPROFILE=/tmp/profile prog    # CPU profiler
