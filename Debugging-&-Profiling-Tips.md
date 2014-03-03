@@ -40,6 +40,8 @@ A heap profiler
     HEAPPROFILE=/tmp/netheap prog   # Heap profiler
     CPUPROFILE=/tmp/profile prog    # CPU profiler
 
+**Note:** If it complain that ``PPROF_PATH`` is not set and memory addresses are not translated to symbols properly, prepend ``PPROF_PATH=/usr/bin/pprof`` (of course with path that match your system - use ``whereis pprof`` to obtain the path) 
+
 ## Another debug tools/techniques available on any Linux system
 
 ### Top
