@@ -144,3 +144,20 @@ See: ``generate_delta_xml`` in ``createrepo/__init__.py``.
  * not be exactly the same
  * the old package must has got less version (NVR)
 * For valid packages ``deltarpms.create_drpm`` is called
+
+## Parallel creation
+
+Author: Ian Mcleod
+Message on mailing list: http://lists.baseurl.org/pipermail/yum-devel/2014-February/010580.html
+
+Simplified workflow:
+
+* List of candidate packages sort by payload size
+ * Done by multiprocessing
+ * Each process loads a candidate package and get its payload size
+ * After it is done, and payload sizes of all packages are known, the list is sorted
+* Delta repo creation
+ * Manager process is started
+ * This process create bunch of workers
+ * It selects a package by package's payload size to match the free memory and pass it to the worker pool
+ * Do the delta
