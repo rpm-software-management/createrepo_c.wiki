@@ -8,7 +8,7 @@
 
 For example for gperftools use:
 
-    cmake -DCMAKE_BUILD_TYPE:STRING=DEBUG -DCMAKE_C_FLAGS:STRING=" -ltcmalloc -lprofiler " ..
+    cmake -DCMAKE_BUILD_TYPE:STRING=DEBUG -DCMAKE_C_FLAGS:STRING=" -ltcmalloc " ..
 
 ## Quick howto
 
