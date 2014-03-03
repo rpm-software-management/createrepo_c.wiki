@@ -42,6 +42,10 @@ A heap profiler
 
 **Note:** If it complain that ``PPROF_PATH`` is not set and memory addresses are not translated to symbols properly, prepend ``PPROF_PATH=/usr/bin/pprof`` (of course with path that match your system - use ``whereis pprof`` to obtain the path) 
 
+#### Analyzing gperftools outputs
+
+    pprof --text prog /tmp/netheap.0001.heap 
+
 ## Another debug tools/techniques available on any Linux system
 
 ### Top
