@@ -17,11 +17,11 @@ Sometimes, mostly when you are debugging third-party software, you need to modif
 
 or set the flags right to the ``./configure`` script by:
 
-    CPPFLAGS='-Og' ./configure
+    CPPFLAGS='-Og' ./configure   # For programs compiled by a C++ compiler
 
 or:
 
-    CFLAGS='-Og' ./configure
+    CFLAGS='-Og' ./configure   # For programs compiled by a C compiler
 
 ## Quick howto
 
