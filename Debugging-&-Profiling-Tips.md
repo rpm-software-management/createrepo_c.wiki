@@ -11,6 +11,18 @@ For example for gperftools use:
 
     cmake -DCMAKE_BUILD_TYPE:STRING=DEBUG -DCMAKE_C_FLAGS:STRING=" -ltcmalloc " ..
 
+Sometimes, mostly when you are debugging third-party software, you need to modify the original compiler flags that were set by autotools or similar build system. Then you can try:
+
+    make CFLAGS="-g -Og"
+
+or set the flags right to the ``./configure`` script by:
+
+    CPPFLAGS='-Og' ./configure
+
+or:
+
+    CFLAGS='-Og' ./configure
+
 ## Quick howto
 
 ### Valgrind
