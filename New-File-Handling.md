@@ -25,7 +25,9 @@ Regardless if used with or without ``--update``, createrepo_c output ``repodata/
 
     mkdir testrepo && testrepo
     touch comps_a comps_b
-    createrepo --groupfile comps_a
+
+##### Createrepo
+
     createrepo --no-database --simple-md-filenames --groupfile comps_a .
     
 ``repodata/`` contains: ``comps_a  comps_a.gz  filelists.xml.gz  other.xml.gz  primary.xml.gz  repomd.xml``
@@ -34,4 +36,12 @@ Regardless if used with or without ``--update``, createrepo_c output ``repodata/
 
 ``repodata/`` contains: ``comps_a  comps_a.gz  comps_b  comps_b.gz  filelists.xml.gz  other.xml.gz  primary.xml.gz  repomd.xml``
 
+##### Createrepo_c
 
+    createrepo_c --no-database --simple-md-filenames --groupfile comps_a .
+
+``repodata/`` contains: ``comps_a  comps_a.gz  filelists.xml.gz  other.xml.gz  primary.xml.gz  repomd.xml``
+
+    createrepo_c --no-database --simple-md-filenames --groupfile comps_a .
+
+``repodata/`` contains: ``comps_b  comps_b.gz  filelists.xml.gz  other.xml.gz  primary.xml.gz  repomd.xml``
