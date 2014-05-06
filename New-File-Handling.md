@@ -42,6 +42,6 @@ Regardless if used with or without ``--update``, createrepo_c output ``repodata/
 
 ``repodata/`` contains: ``comps_a  comps_a.gz  filelists.xml.gz  other.xml.gz  primary.xml.gz  repomd.xml``
 
-    createrepo_c --no-database --simple-md-filenames --groupfile comps_a .
+    createrepo_c --no-database --simple-md-filenames --groupfile comps_b --update .
 
 ``repodata/`` contains: ``comps_b  comps_b.gz  filelists.xml.gz  other.xml.gz  primary.xml.gz  repomd.xml``
