@@ -32,9 +32,15 @@ From the cachedir path and the checksum tag a filename is build like a:
 
 If the filename exists and its mtime is higher or equal to mtime of the file which hash is being calculated, then use the checksum from the file.
 
+If the filename doesn't exit, the checksum is calculated and the file created.
+
+***
+
 ### Cache file format
 
 Just string representation of a checksum (hexdigest) without newline etc.
+
+***
 
 ### Notes
 
