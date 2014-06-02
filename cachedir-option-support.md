@@ -25,6 +25,8 @@ Checksum tag is build like a:
 
     csumtag = '%s-%s-%s-%s' % (os.path.basename(self.localpath),
                                key, self.size, self.filetime)
+    # "basefilename-key-filesize-filemtime"
+    # E.g. "foo.rpm-xyz-123-456"
 
 From the cachedir path and the checksum tag a filename is build like a:
 
