@@ -118,7 +118,7 @@ The old ``prestodelta`` file is still available in ``repodata/`` directory, but 
 #### drpms generation
 
 * For listed ``oldpackagedirs`` prepare list of available (old) rpm files
- * Skip files that are bigger then ``max_delta_rpm_size``
+ * Skip files that are bigger then ``max_delta_rpm_size`` (size_installed > max_delta_rpm_size)
  * Of course skip files that are no rpm packages
 * During iteration over packages that are to be processed, for each package:
  * If the package is bigger then ``max_delta_rpm_size`` skip it
