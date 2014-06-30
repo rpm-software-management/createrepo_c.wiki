@@ -121,12 +121,21 @@ The old ``prestodelta`` file is still available in ``repodata/`` directory, but 
  * Skip files that are bigger then ``max_delta_rpm_size`` (int(fpstat[stat.ST_SIZE]) > self.conf.max_delta_rpm_size)
  * Of course skip files that are no rpm packages
  * The result is dict where keys are the paths set as --oldpackagedir and values are list of paths to packages (the path used as a key + rpm filename)
-* During iteration over packages that are to be processed, for each package:
- * If the package is bigger then ``max_delta_rpm_size`` skip it (size_installed > max_delta_rpm_size)
- * Try to find matching old packages in the list created during previous step (candidates are searched by name - by prefix of basefilename)
- * Skip "old packages" that are newer or the same as the current one.
- * Skip "old packages" if ``name`` or ``arch`` doesn't match the current one.
- * Create drpm and place it to the ``deltadir``
+
+During iteration over packages that are to be processed, for each package:
+* Note do this for each ``oldpackage_paths``
+* If the package is bigger then ``max_delta_rpm_size`` skip it (size_installed > max_delta_rpm_size)
+* Try to find matching old packages in the list created during previous step (candidates are searched by name - by prefix of basefilename)
+* Skip "old packages" that are newer or the same as the current one.
+* Skip "old packages" if ``name`` or ``arch`` doesn't match the current one.
+* Sort the candidates and create several deltas (``--num-deltas``) by ``deltarpms.create_drpm``
+* Create drpm and place it to the ``deltadir``
+
+Candidate:
+* name must match
+* arch must match
+* EVR must be lesser
+* Must not be exactly the same package ()
 
 #### prestodelta metadata generation
 
