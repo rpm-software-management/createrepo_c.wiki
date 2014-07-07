@@ -176,3 +176,32 @@ See: ``generate_delta_xml`` in ``createrepo/__init__.py``.
  * This process create bunch of workers
  * It selects a package by package's payload size to match the free memory and pass it to the worker pool
  * Do the delta
+
+## prestodelta.xml.gz
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <prestodelta>
+      <newpackage name="crypto-utils" epoch="0" version="2.4.1" release="44.fc20" arch="x86_64">
+         <delta oldepoch="0" oldversion="2.4.1" oldrelease="39.fc19">
+          <filename>drpms/crypto-utils-2.4.1-39.fc19_2.4.1-44.fc20.x86_64.drpm</filename>
+          <sequence>crypto-utils-2.4.1-39.fc19-105e34f910b5c6ff569edb7d589cf4e21112d1</sequence>
+          <size>61556</size>
+          <checksum type="sha256">9dcac0d12f7cf61d767e885dc89666894b69f15da4b7081b8dce8c21dfc895ec</checksum>
+        </delta>
+        </newpackage>
+       <newpackage name="createrepo" epoch="0" version="0.10.3" release="1.fc20" arch="noarch">
+         <delta oldepoch="0" oldversion="0.9.9" oldrelease="22.fc20">
+          <filename>drpms/createrepo-0.9.9-22.fc20_0.10.3-1.fc20.noarch.drpm</filename>
+          <sequence>createrepo-0.9.9-22.fc20-9223d4ec911b1a67abd82abf97442f1ad4</sequence>
+          <size>24808</size>
+          <checksum type="sha256">73dac2ede6af9e065dce0c3d90a970c2adf98eabebe5d6ec6828ae9ea4333304</checksum>
+        </delta>
+         <delta oldepoch="0" oldversion="0.9.9" oldrelease="21.fc19">
+          <filename>drpms/createrepo-0.9.9-21.fc19_0.10.3-1.fc20.noarch.drpm</filename>
+          <sequence>createrepo-0.9.9-21.fc19-89e65ed1e245d6d8b608a64fe42971f2d4</sequence>
+          <size>25004</size>
+          <checksum type="sha256">ce560729b44d1525c0ae820e94ddceda34f4a7942ffdea3f0969c18fcb52686b</checksum>
+        </delta>
+        </newpackage>
+    
+    </prestodelta>
