@@ -4,7 +4,7 @@
 
 * Try to compile whole project (``cmake .. && make``)
 * Run unit-tests (``make ARGS="-V" tests``)
-* Run acceptance tests (cd acceptance_tests && ./run_nosetests.sh)
+* Run acceptance tests (``cd acceptance_tests && ./run_nosetests.sh``)
 
 ### Release
 
