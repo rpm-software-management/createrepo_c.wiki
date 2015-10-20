@@ -3,12 +3,9 @@
 Createrepo_c is a C implementation of the classical [Createrepo](http://createrepo.baseurl.org/) tool and simultaneously a C library for manipulation with a repodata.
 Createrepo_c provides Python bindings too, so could be easily used instead of [yum library](http://yum.baseurl.org/) for certain kinds of manipulations with repodata.
 
-#### Pros:
+#### Highlights:
 * **Speed** - Implementation in C has a massive positive impact to the speed.
 * **Compatibility** - Createrepo_c tries to be as much compatible as possible (100% compatibility is goal). But there could be some little differences - Check the [README.md](https://github.com/Tojaj/createrepo_c/blob/master/README.md) - _"Differences in behavior between createrepo_c and createrepo"_ for details.
-
-#### Cons: 
-* **Doesn't support deltarpm packages yet** - C API for deltarpm is not available so there is no straight (proper) way to implement deltarpm support (Call an external program from a library is definitely NOT considered to be a straight way!).
 
 ## Development with createrepo_c library
 
@@ -31,6 +28,7 @@ Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tre
 
 ## Links
 
+* [Createrepo_c Homepage](http://rpm-software-management.github.io/createrepo_c/) 
 * [Createrepo_c Sources](https://github.com/Tojaj/createrepo_c)
 * [Createrepo_c Wiki](https://github.com/Tojaj/createrepo_c/wiki)
 * [Createrepo_c Bugs](https://bugzilla.redhat.com/buglist.cgi?bug_status=NEW&bug_status=ASSIGNED&bug_status=MODIFIED&bug_status=VERIFIED&component=createrepo_c&query_format=advanced)
@@ -38,3 +36,4 @@ Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tre
 
 ## Development of the Createrepo_c library
 * [TODO](https://github.com/Tojaj/createrepo_c/wiki/TODO) - My personal TODO
+* [Online Documentation Update Workflow](https://github.com/Tojaj/createrepo_c/wiki/Online-Documentation-Update-Workflow)
