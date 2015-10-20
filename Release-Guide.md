@@ -1,4 +1,12 @@
-## New createrepo_c version
+## New createrepo_c release
+
+### Pre-release steps
+
+* Try to compile whole project (``cmake .. && make``)
+* Run unit-tests (``make ARGS="-V" tests``)
+* Run acceptance tests (cd acceptance_tests && ./run_nosetests.sh)
+
+### Release
 
 1) Bump version
 
@@ -27,6 +35,10 @@
 
     git push --tags
 
+### Post-release steps
+
+* Create Fedora package (see next chapter)
+* [Update on-line documentation](https://github.com/rpm-software-management/createrepo_c/wiki/Online-Documentation-Update-Workflow)
 
 ## Fedora package
 
@@ -38,7 +50,7 @@ Clone fedora repo for createrepo_c package.
     cd ~/fedora-scm
     fedpkg clone createrepo_c
 
-### Update
+### Build
 
 Make sure that your fedora createrepo_c's git is up to date.
 
@@ -81,3 +93,14 @@ Tips
     koji build f21 --scratch createrepo_c-X.Y.Z.fcBB.src.rpm    # Sratch build for Fedora 21
     koji build el6 --scratch createrepo_c-X.Y.Z.fcBB.src.rpm    # Sratch build for EPEL for RHEL 6
     koji build epel7 --scratch createrepo_c-X.Y.Z.fcBB.src.rpm  # Sratch build for EPEL for RHEL 7
+
+## Fedora Update
+
+Check which bugs were resolved:
+
+* [Createrepo_c bugs in Bugzilla](https://bugzilla.redhat.com/buglist.cgi?bug_status=NEW&bug_status=ASSIGNED&bug_status=MODIFIED&bug_status=VERIFIED&component=createrepo_c&query_format=advanced)
+
+Create an update (be sure you are on correct git branch inside fedora-scm project dir!)
+
+    fedpkg update
+
