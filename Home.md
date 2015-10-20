@@ -37,3 +37,4 @@ Could be found at [examples directory](https://github.com/Tojaj/createrepo_c/tre
 ## Development of the Createrepo_c library
 * [TODO](https://github.com/Tojaj/createrepo_c/wiki/TODO) - My personal TODO
 * [Online Documentation Update Workflow](https://github.com/Tojaj/createrepo_c/wiki/Online-Documentation-Update-Workflow)
+* [Release Guide](https://github.com/rpm-software-management/createrepo_c/wiki/Release-Guide)
